@@ -42,10 +42,8 @@ const config: Config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: false,
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/hkucpc/icpc-aec-info/',
+            'https://github.com/hkucpc/icpc-aec-info/edit/master/',
         },
         blog: false,
         theme: {
