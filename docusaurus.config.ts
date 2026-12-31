@@ -15,6 +15,7 @@ const config: Config = {
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    faster: true, // Faster builds: Rspack, SWC, Lightning CSS
   },
 
   // Set the production url of your site here
@@ -151,7 +152,7 @@ const config: Config = {
     announcementBar: {
       id: 'disclaimer',
       content:
-        'Unofficial community translation — the official Chinese documents always take precedence. <a href="https://icpc.pku.edu.cn/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 600;">Official ICPC Asia EC site ↗</a>',
+        'Unofficial community translation — the official Chinese documents always take precedence. <a href="https://icpc.pku.edu.cn/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 600;">Official ICPC Asia EC site <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>',
       backgroundColor: '#1f3d33',
       textColor: '#ffffff',
       isCloseable: false,
