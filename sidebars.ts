@@ -10,8 +10,13 @@ const sidebars: SidebarsConfig = {
       label: 'Overview',
     },
     {
+      type: 'doc',
+      id: 'glossary',
+      label: 'Glossary',
+    },
+    {
       type: 'category',
-      label: 'Online Qualification Contest',
+      label: 'Online Qualifier',
       collapsible: true,
       collapsed: false,
       items: [
@@ -82,7 +87,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Asia EC Final',
+      label: 'EC-Final',
       collapsible: true,
       collapsed: false,
       items: [
