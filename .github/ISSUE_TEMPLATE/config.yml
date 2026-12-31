@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official ICPC Asia EC notices
+    url: https://icpc.pku.edu.cn/tzgg/index.htm
+    about: The official Chinese notices always take precedence.
+  - name: Glossary and translation conventions
+    url: https://hkucpc.github.io/icpc-aec-info/glossary
+    about: Terminology used on this site.
+  - name: Contributing guide
+    url: https://github.com/hkucpc/icpc-aec-info/blob/master/CONTRIBUTING.md
+    about: Translation workflow, source metadata, and review process.

@@ -1,0 +1,57 @@
+name: Translation error
+description: Report an inaccurate, incomplete, or unclear translation.
+title: "[Error] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve accuracy. Compare the page with the official Chinese original and include a link to it. The official Chinese documents always take precedence.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The URL or path of the English page on this site.
+      placeholder: https://hkucpc.github.io/icpc-aec-info/51/xian-slot-allocation
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current English text
+      description: Quote the sentence or paragraph that is wrong.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Explain the error — mistranslation, missing condition, wrong number or date, terminology, broken link, formatting.
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Official source reference
+      description: The original Chinese text, section number, or official URL that supports the correction.
+      placeholder: Section III, item 2 — 原文…
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+      description: If you can, propose corrected English wording.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked the official Chinese document before reporting this.
+          required: true
