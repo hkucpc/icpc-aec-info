@@ -19,7 +19,7 @@ An unofficial, community-driven English information site for the ICPC Asia EC re
 
 ## Local development
 
-Requires Node.js 20+.
+Requires Node.js 20+ (CI uses the version in `.nvmrc`, currently Node 24).
 
 ```bash
 npm install
@@ -32,7 +32,7 @@ npm run sync           # fetch official notices and report drift
 npm run sync:update    # refresh sync/state.json after reviewing changes
 ```
 
-The site is deployed automatically to GitHub Pages by GitHub Actions on every push to `master`; pull requests run a test deployment. Because `npm run build` runs `check:metadata` first, both workflows reject pages with invalid source metadata.
+The site is deployed automatically to GitHub Pages by GitHub Actions on every push to `master`; pull requests run two checks: **Check metadata** (`npm run check:metadata`, offline) and **Test deployment** (`npm run typecheck` and `npm run build`). Because `npm run build` runs `check:metadata` first, both workflows reject pages with invalid source metadata. Workflows use least-privilege permissions, read-only checkout credentials, concurrency groups, job timeouts, and actions pinned to commit SHAs.
 
 ## Contributing
 
