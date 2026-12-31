@@ -41,7 +41,7 @@ const config: Config = {
       {
         docs: {
           routeBasePath: '/',
-          sidebarPath: false,
+          sidebarPath: './sidebars.ts',
           editUrl:
             'https://github.com/hkucpc/icpc-aec-info/edit/master/',
         },
@@ -50,6 +50,22 @@ const config: Config = {
           customCss: './src/css/custom.css',
         },
       } satisfies Preset.Options,
+    ],
+  ],
+
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        language: ['en', 'zh'],
+        indexDocs: true,
+        indexBlog: false,
+        docsRouteBasePath: '/',
+        highlightSearchTermsOnTargetPage: true,
+        searchResultLimits: 8,
+        searchResultContextMaxLength: 60,
+      },
     ],
   ],
 
@@ -74,6 +90,11 @@ const config: Config = {
         src: 'img/logo.svg',
       },
       items: [
+        {
+          href: 'https://icpc.pku.edu.cn/',
+          label: 'Official Site',
+          position: 'right',
+        },
         {
           href: 'https://github.com/hkucpc/icpc-aec-info',
           label: 'GitHub',
