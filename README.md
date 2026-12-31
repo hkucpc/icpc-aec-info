@@ -1,43 +1,56 @@
-# Website
+# ICPC Asia EC Info
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+**Know the Region. Know the Rules.**
 
-## Installation
+An unofficial, community-driven English information site for the ICPC Asia EC region. It publishes English translations of official notices from [icpc.pku.edu.cn](https://icpc.pku.edu.cn/) — contest handbooks, pre-contest announcements, slot allocation plans, and EC-Final notices — for international contestants, coaches, and volunteers.
+
+> **Disclaimer:** This site is not affiliated with ICPC Asia EC or the ICPC Foundation. Translations are produced by volunteers and may contain errors. The official Chinese documents always take precedence.
+
+## Site structure
+
+| Section | Content |
+| :--- | :--- |
+| Overview (`docs/intro.mdx`) | Start Here links, 2026–27 season calendar, disclaimer |
+| Glossary (`docs/glossary.mdx`) | Translation conventions and key terms |
+| Online Contest | Handbook and pre-contest announcements for the two online sessions |
+| Regional Contests | Slot allocation plans for Xi'an, Chengdu, Wuhan, Nanjing, Shenyang, Shanghai, Nanchang, and Hong Kong & Macao |
+| EC-Final | Slot allocation plan, qualifying team list, registration and hotel guide |
+| Archive | Superseded notices (e.g. the OMS macOS application form) |
+
+## Local development
+
+Requires Node.js 20+.
 
 ```bash
 npm install
+npm run start      # local dev server
+npm run typecheck  # TypeScript check
+npm run build      # production build into build/
+npm run serve      # preview the production build
 ```
 
-**Note**: feel free to use the package manager of your choice.
+The site is deployed automatically to GitHub Pages by GitHub Actions on every push to `master`; pull requests run a test deployment.
 
-## Local Development
+## Editing and translation conventions
 
-```bash
-npm run start
-```
+- Add a `description` to every page's front matter — it is used for search results and social previews.
+- Keep terminology consistent with the [Glossary](docs/glossary.mdx): *Online Contest*, *EC-Final*, *ICPC Asia EC Committee*, *bonus slots*, *team captain*, *team leader*, *Mainland China*, *Hong Kong and Macao*.
+- Use American spelling, ASCII hyphens, and state times as `UTC+8`.
+- Escape MDX-sensitive characters (`_`, `{`, `}`) in table cells.
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+## Brand and social assets
 
-## Build
+Brand assets live in `static/img/`:
 
-```bash
-npm run build
-```
+| File | Purpose |
+| :--- | :--- |
+| `logo.svg` | Navbar mark (deep green badge with the EC monogram) |
+| `favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png` | Browser and home-screen icons |
+| `icon-192.png`, `icon-512.png` | Web app manifest icons (`static/manifest.webmanifest`) |
+| `social-card.png` | 1200×630 Open Graph / Twitter preview image |
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+Brand colours: deep forest green `#1f3d33`, primary green `#1f6f54`, gold accent `#e0a458` / `#f0c987`.
 
-## Deployment
+## Credits
 
-Using SSH:
-
-```bash
-USE_SSH=true npm run deploy
-```
-
-Not using SSH:
-
-```bash
-GIT_USER=<Your GitHub username> npm run deploy
-```
-
-If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+Maintained by [HKU Competitive Programming Community](https://github.com/hkucpc). Built with [Docusaurus](https://docusaurus.io/).
