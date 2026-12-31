@@ -16,7 +16,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Online Qualifier',
+      label: 'Online Contest',
       collapsible: true,
       collapsed: false,
       items: [
@@ -28,12 +28,12 @@ const sidebars: SidebarsConfig = {
         {
           type: 'doc',
           id: '51/online-1-precontest-announcement',
-          label: 'Qualifier 1 — Pre-Contest Announcement',
+          label: 'Contest 1 — Pre-Contest Announcement',
         },
         {
           type: 'doc',
           id: '51/online-2-precontest-announcement',
-          label: 'Qualifier 2 — Pre-Contest Announcement',
+          label: 'Contest 2 — Pre-Contest Announcement',
         },
       ],
     },
