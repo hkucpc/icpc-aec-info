@@ -10,8 +10,13 @@ const sidebars: SidebarsConfig = {
       label: 'Overview',
     },
     {
+      type: 'doc',
+      id: 'glossary',
+      label: 'Glossary',
+    },
+    {
       type: 'category',
-      label: 'Online Qualification Contest',
+      label: 'Online Contest',
       collapsible: true,
       collapsed: false,
       items: [
@@ -23,12 +28,12 @@ const sidebars: SidebarsConfig = {
         {
           type: 'doc',
           id: '51/online-1-precontest-announcement',
-          label: 'Qualifier 1 — Pre-Contest Announcement',
+          label: 'Contest 1 — Pre-Contest Announcement',
         },
         {
           type: 'doc',
           id: '51/online-2-precontest-announcement',
-          label: 'Qualifier 2 — Pre-Contest Announcement',
+          label: 'Contest 2 — Pre-Contest Announcement',
         },
       ],
     },
@@ -76,13 +81,13 @@ const sidebars: SidebarsConfig = {
         {
           type: 'doc',
           id: '51/hk-slot-allocation',
-          label: 'Hong Kong & Macau — Slot Allocation Plan & EC-Final Rules',
+          label: 'Hong Kong & Macao — Slot Allocation Plan & EC-Final Rules',
         },
       ],
     },
     {
       type: 'category',
-      label: 'Asia EC Final',
+      label: 'EC-Final',
       collapsible: true,
       collapsed: false,
       items: [
