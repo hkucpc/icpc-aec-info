@@ -1,0 +1,23 @@
+{
+  "name": "ICPC Asia EC Info",
+  "short_name": "ICPC EC Info",
+  "description": "Unofficial English translations of ICPC Asia EC notices, handbooks, and slot allocation plans.",
+  "start_url": "/icpc-aec-info/",
+  "scope": "/icpc-aec-info/",
+  "display": "standalone",
+  "background_color": "#1f3d33",
+  "theme_color": "#1f3d33",
+  "icons": [
+    {
+      "src": "/icpc-aec-info/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icpc-aec-info/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

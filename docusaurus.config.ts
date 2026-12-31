@@ -4,6 +4,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+const siteUrl = 'https://hkucpc.github.io';
+const baseUrl = '/icpc-aec-info/';
+
 const config: Config = {
   title: 'ICPC Asia EC Info',
   tagline: 'Know the Region. Know the Rules.',
@@ -15,10 +18,10 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://hkucpc.github.io',
+  url: siteUrl,
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/icpc-aec-info/',
+  baseUrl,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -69,9 +72,79 @@ const config: Config = {
     ],
   ],
 
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'apple-touch-icon',
+        sizes: '180x180',
+        href: `${baseUrl}img/apple-touch-icon.png`,
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'icon',
+        type: 'image/png',
+        sizes: '32x32',
+        href: `${baseUrl}img/favicon-32x32.png`,
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'manifest',
+        href: `${baseUrl}manifest.webmanifest`,
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'theme-color',
+        content: '#1f3d33',
+        media: '(prefers-color-scheme: light)',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'theme-color',
+        content: '#142c24',
+        media: '(prefers-color-scheme: dark)',
+      },
+    },
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'apple-mobile-web-app-title',
+        content: 'ICPC Asia EC Info',
+      },
+    },
+  ],
+
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
+    // Default social card (1200×630) for Open Graph / Twitter previews
+    image: 'img/social-card.png',
+    metadata: [
+      {
+        name: 'keywords',
+        content:
+          'ICPC, ICPC Asia EC, ICPC Asia East Continent, EC-Final, Online Contest, regional contests, slot allocation, contest handbook',
+      },
+      {name: 'author', content: 'HKU Competitive Programming Community'},
+      {property: 'og:site_name', content: 'ICPC Asia EC Info'},
+      {property: 'og:type', content: 'website'},
+      {property: 'og:image:width', content: '1200'},
+      {property: 'og:image:height', content: '630'},
+      {
+        property: 'og:image:alt',
+        content: 'ICPC Asia EC Info — Know the Region. Know the Rules.',
+      },
+      {
+        name: 'twitter:image:alt',
+        content: 'ICPC Asia EC Info — Know the Region. Know the Rules.',
+      },
+    ],
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -86,8 +159,10 @@ const config: Config = {
     navbar: {
       title: 'ICPC Asia EC Info',
       logo: {
-        alt: 'ICPC Asia EC Info Logo',
+        alt: 'ICPC Asia EC Info — home',
         src: 'img/logo.svg',
+        width: 32,
+        height: 32,
       },
       items: [
         {
@@ -128,7 +203,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `<p><strong>Disclaimer:</strong> ICPC Asia EC Info is an unofficial, community-driven project and is not affiliated with ICPC Asia EC or the ICPC Foundation. Translations are produced by volunteers and may contain errors; the official Chinese documents always take precedence.</p><p>Copyright © ${new Date().getFullYear()} HKU Competitive Programming Community. Built with Docusaurus.</p>`,
+      copyright: `<p><strong>ICPC Asia EC Info</strong> — Know the Region. Know the Rules.</p><p><strong>Disclaimer:</strong> ICPC Asia EC Info is an unofficial, community-driven project and is not affiliated with ICPC Asia EC or the ICPC Foundation. Translations are produced by volunteers and may contain errors; the official Chinese documents always take precedence.</p><p>Copyright © ${new Date().getFullYear()} HKU Competitive Programming Community. Built with Docusaurus.</p>`,
     },
     prism: {
       theme: prismThemes.github,

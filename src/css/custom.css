@@ -4,17 +4,18 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
+/* Brand palette: deep forest green (#1f3d33) with a warm gold accent (#e0a458). */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-color-primary: #1f6f54;
+  --ifm-color-primary-dark: #1c644c;
+  --ifm-color-primary-darker: #1a5a44;
+  --ifm-color-primary-darkest: #154a38;
+  --ifm-color-primary-light: #238060;
+  --ifm-color-primary-lighter: #258a67;
+  --ifm-color-primary-lightest: #2a9a73;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
@@ -27,4 +28,28 @@
   --ifm-color-primary-lighter: #32d8b4;
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Footer uses the brand green to match the announcement bar.
+   The dark footer style sets its own variables, so override them here. */
+.footer--dark {
+  --ifm-footer-background-color: #1f3d33;
+  --ifm-footer-color: rgba(255, 255, 255, 0.78);
+  --ifm-footer-link-color: rgba(255, 255, 255, 0.82);
+  --ifm-footer-link-hover-color: #f0c987;
+  --ifm-footer-title-color: #ffffff;
+}
+
+[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #142c24;
+}
+
+/* Keep the brand mark crisp in the navbar. */
+.navbar__logo {
+  border-radius: 7px;
+}
+
+.navbar__title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
