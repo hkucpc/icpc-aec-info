@@ -23,6 +23,7 @@ Be respectful and assume good faith; keep discussions focused on the documents a
 | `scripts/sync.mjs` | Metadata validation and official-notice synchronization (`scripts/lib/` holds helpers) |
 | `static/img/`, `src/css/custom.css` | Brand assets and theme styling |
 | `.github/workflows/` | Deploy, PR test build, and the weekly notice sync check |
+| `.nvmrc` | Node.js version used by CI (Node 24) |
 
 ## Requesting or claiming a translation
 
@@ -43,6 +44,7 @@ Be respectful and assume good faith; keep discussions focused on the documents a
    ```bash
    npm install
    npm run check:metadata
+   npm run typecheck
    npm run build
    ```
 
@@ -140,7 +142,7 @@ When a new ICPC season starts (for example, the 52nd season in 2027–28):
 
 ## Review and merge
 
-- Pull requests run a test build (including `check:metadata`) through GitHub Actions; a maintainer reviews translation accuracy against the official source.
+- Pull requests run two GitHub Actions checks: **Check metadata** (`npm run check:metadata`) and **Test deployment** (`npm run typecheck` and `npm run build`); a maintainer reviews translation accuracy against the official source.
 - Pull requests are squash-merged into `master`. The head branch is deleted automatically, and the deploy workflow publishes the site to GitHub Pages.
 - Reviewers check the source metadata, the original link, terminology, and that no conditions or deadlines were dropped. Reviewers may push follow-up commits or ask for changes; the author resolves conversations.
 
