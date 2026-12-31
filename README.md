@@ -38,6 +38,13 @@ The site is deployed automatically to GitHub Pages by GitHub Actions on every pu
 - Use American spelling, ASCII hyphens, and state times as `UTC+8`.
 - Escape MDX-sensitive characters (`_`, `{`, `}`) in table cells.
 
+## Accessibility and performance
+
+- Images are lazy-loaded with explicit dimensions by Docusaurus; keep illustrations in WebP under `docs/51/assets/` (lossy q82–q90 keeps QR codes sharp at roughly 4× smaller sizes).
+- Wide tables scroll inside the content column on small screens instead of widening the page; long links wrap.
+- The theme provides a visible focus ring, a screen-reader-only hint for links that open in a new tab, and respects `prefers-reduced-motion`.
+- `future.faster` is enabled (Rspack, SWC, Lightning CSS) for fast production builds.
+
 ## Brand and social assets
 
 Brand assets live in `static/img/`:
