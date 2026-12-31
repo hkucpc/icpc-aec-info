@@ -59,6 +59,14 @@ const config: Config = {
     colorMode: {
       respectPrefersColorScheme: true,
     },
+    announcementBar: {
+      id: 'disclaimer',
+      content:
+        'Unofficial community translation — the official Chinese documents always take precedence. <a href="https://icpc.pku.edu.cn/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 600;">Official ICPC Asia EC site ↗</a>',
+      backgroundColor: '#1f3d33',
+      textColor: '#ffffff',
+      isCloseable: false,
+    },
     navbar: {
       title: 'ICPC Asia EC Info',
       logo: {
@@ -75,7 +83,31 @@ const config: Config = {
     },
     footer: {
       style: 'dark',
-      copyright: `Copyright © ${new Date().getFullYear()} HKU Competitive Programming Community. Built with Docusaurus.`,
+      links: [
+        {
+          title: 'Official',
+          items: [
+            {
+              label: 'ICPC Asia EC (icpc.pku.edu.cn)',
+              href: 'https://icpc.pku.edu.cn/',
+            },
+          ],
+        },
+        {
+          title: 'This Site',
+          items: [
+            {
+              label: 'GitHub Repository',
+              href: 'https://github.com/hkucpc/icpc-aec-info',
+            },
+            {
+              label: 'Report a Translation Issue',
+              href: 'https://github.com/hkucpc/icpc-aec-info/issues/new',
+            },
+          ],
+        },
+      ],
+      copyright: `<p><strong>Disclaimer:</strong> ICPC Asia EC Info is an unofficial, community-driven project and is not affiliated with ICPC Asia EC or the ICPC Foundation. Translations are produced by volunteers and may contain errors; the official Chinese documents always take precedence.</p><p>Copyright © ${new Date().getFullYear()} HKU Competitive Programming Community. Built with Docusaurus.</p>`,
     },
     prism: {
       theme: prismThemes.github,
