@@ -1,0 +1,65 @@
+name: Translation request
+description: Request an English translation of an official ICPC Asia EC notice.
+title: "[Translate] "
+labels:
+  - translation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping expand the site! Add the official notice details below. The Chinese original always takes precedence.
+  - type: input
+    id: title-zh
+    attributes:
+      label: Official Chinese title
+      placeholder: 第51届ICPC国际大学生程序设计竞赛亚洲区域赛（西安）名额分配说明
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official notice URL
+      description: A page on icpc.pku.edu.cn, usually https://icpc.pku.edu.cn/tzgg/<id>.htm
+      placeholder: https://icpc.pku.edu.cn/tzgg/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.htm
+    validations:
+      required: true
+  - type: input
+    id: published
+    attributes:
+      label: Publication date
+      description: The date shown on the official notice list, in YYYY-MM-DD format.
+      placeholder: "2026-08-29"
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      description: Where the translation should appear on the site.
+      options:
+        - Online Contest
+        - Regional Contests
+        - EC-Final
+        - Archive
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything a translator should know — urgency, related notices, attached PDFs, or parts you can help with.
+      placeholder: Attaches a PDF; needed before the registration deadline on ...
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked that this notice is not already translated on the site.
+          required: true
+        - label: I checked that there is no existing open issue for this notice.
+          required: true
+        - label: I would like to translate this notice myself.
+          required: false

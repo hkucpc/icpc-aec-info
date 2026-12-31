@@ -198,8 +198,16 @@ const config: Config = {
               href: 'https://github.com/hkucpc/icpc-aec-info',
             },
             {
-              label: 'Report a Translation Issue',
-              href: 'https://github.com/hkucpc/icpc-aec-info/issues/new',
+              label: 'Contributing Guide',
+              href: 'https://github.com/hkucpc/icpc-aec-info/blob/master/CONTRIBUTING.md',
+            },
+            {
+              label: 'Request a Translation',
+              href: 'https://github.com/hkucpc/icpc-aec-info/issues/new?template=translation-request.yml',
+            },
+            {
+              label: 'Report a Translation Error',
+              href: 'https://github.com/hkucpc/icpc-aec-info/issues/new?template=translation-error.yml',
             },
           ],
         },
