@@ -5,7 +5,11 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
+    "prebuild": "node scripts/sync.mjs",
     "build": "docusaurus build",
+    "check:metadata": "node scripts/sync.mjs",
+    "sync": "node scripts/sync.mjs --online",
+    "sync:update": "node scripts/sync.mjs --online --update",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

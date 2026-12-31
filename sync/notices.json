@@ -1,0 +1,112 @@
+{
+  "season": "2026–27",
+  "since": "2026-06-01",
+  "reviewed": "2026-12-31",
+  "notices": [
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/94848a7ce90247fc8925ccd8273a38f0.htm",
+      "title": "关于邀请Asia EC高校申请承办2027-2028年度ICPC系列赛事的通告",
+      "published": "2026-12-09",
+      "status": "ignored",
+      "reason": "Host bidding notice for universities; not contestant-facing."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/bd2cec641fa04d9884104c6509261186.htm",
+      "title": "2026年ICPC亚洲区域赛（南昌）邀请函和参赛指南",
+      "published": "2026-11-03",
+      "status": "pending",
+      "reason": "Invitation letter and participation guide; not yet translated."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/8af1a32c287a4666b3d0e6f4507011a0.htm",
+      "title": "第51届国际大学生程序设计竞赛（ICPC）亚洲区域赛（上海）邀请函",
+      "published": "2026-10-20",
+      "status": "pending",
+      "reason": "Invitation letter; not yet translated."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/1cc97f0e462547c7963cd1b314df6c57.htm",
+      "title": "第51届ICPC亚洲区域赛（沈阳）邀请函",
+      "published": "2026-10-17",
+      "status": "pending",
+      "reason": "Invitation letter; not yet translated."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/cb0684a063db44e393147db867ae8ff9.htm",
+      "title": "第51届ICPC国际大学生程序设计竞赛亚洲区域赛（香港）赛站主页",
+      "published": "2026-10-12",
+      "status": "ignored",
+      "reason": "Only links to the Hong Kong site homepage (https://i.cs.hku.hk/~icpc/); no translatable content."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/1fb98fa9d73a476b853c348bd8dabed3.htm",
+      "title": "第51届ICPC国际大学生程序设计竞赛亚洲区域赛（南京）邀请函 & 报名指南",
+      "published": "2026-09-30",
+      "status": "pending",
+      "reason": "Invitation letter and registration guide; not yet translated."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/7d13ff1991d74f7aa55a3dd8b3b8c9e2.htm",
+      "title": "第51届ICPC国际大学生程序设计竞赛亚洲区域赛（武汉）邀请函",
+      "published": "2026-09-24",
+      "status": "pending",
+      "reason": "Invitation letter; not yet translated."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/16b0883826d74a238e0ca1423ea52a2e.htm",
+      "title": "第51届国际大学生程序设计竞赛亚洲区域赛（成都）邀请函&报名指南",
+      "published": "2026-09-18",
+      "status": "pending",
+      "reason": "Invitation letter and registration guide; not yet translated."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/04cbf1167acd456da975482b122ca7b2.htm",
+      "title": "2026 ICPC Asia EC网络预选赛排名公示",
+      "published": "2026-09-14",
+      "status": "ignored",
+      "reason": "Ranking spreadsheets; no prose to translate."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/f5516ebbc85f414a89224a1adf91a380.htm",
+      "title": "第51届ICPC亚洲区域赛（西安）邀请函及参赛指南",
+      "published": "2026-09-10",
+      "status": "pending",
+      "reason": "Invitation letter and participation guide; not yet translated."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/c08d46515b284cf5bfd1f26cfa66a8a8.htm",
+      "title": "2026 ICPC Asia EC网络预选赛第二场报名公示",
+      "published": "2026-09-02",
+      "status": "ignored",
+      "reason": "Registration name list; the attached contestant handbook is translated separately."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/1c2adad5b9514ce194c8e92469521c4b.htm",
+      "title": "2026 ICPC Asia EC网络预选赛第一场报名公示",
+      "published": "2026-08-27",
+      "status": "ignored",
+      "reason": "Registration name list; the attached contestant handbook is translated separately."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm",
+      "title": "2026 ICPC Asia EC网络预选赛报名通知",
+      "published": "2026-08-10",
+      "status": "pending",
+      "reason": "Online Contest registration notice (schedule, fees, payment); not yet translated."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/a8fd24b90c57484dafc921f17deee908.htm",
+      "title": "2026-2027赛季网络预选赛时间安排",
+      "published": "2026-06-18",
+      "status": "ignored",
+      "reason": "Online Contest dates are already summarized on the Overview page."
+    },
+    {
+      "url": "https://icpc.pku.edu.cn/tzgg/f6f3c75549134b46b66bbb20f5e34eea.htm",
+      "title": "WF Teams from East Continent 2026",
+      "published": "2026-06-18",
+      "status": "ignored",
+      "reason": "List of World Finals teams; not a translation target."
+    }
+  ]
+}

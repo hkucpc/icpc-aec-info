@@ -1,0 +1,64 @@
+name: Sync official notices
+
+on:
+  schedule:
+    # Weekly on Monday at 02:00 UTC
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: sync-official-notices
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Check official notices
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check metadata and official sources
+        id: sync
+        run: |
+          set +e
+          node scripts/sync.mjs --online --report sync-report.md
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 2 ]; then
+            echo "::error::Could not fetch the official notice index or sources (exit code 2)."
+            exit 1
+          fi
+
+      - name: Open or update tracking issue
+        if: steps.sync.outputs.exit_code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          number=$(gh issue list --state open --search 'Official notice sync report in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file sync-report.md
+            gh issue comment "$number" --body "Updated by the scheduled sync check on $(date -u +%Y-%m-%d)."
+          else
+            gh issue create --title "Official notice sync report" --body-file sync-report.md
+          fi
+
+      - name: Close tracking issue when clean
+        if: steps.sync.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          number=$(gh issue list --state open --search 'Official notice sync report in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --comment "Sync check is clean as of $(date -u +%Y-%m-%d); closing automatically."
+          fi
