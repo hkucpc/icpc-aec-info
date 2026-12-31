@@ -81,7 +81,7 @@ const sidebars: SidebarsConfig = {
         {
           type: 'doc',
           id: '51/hk-slot-allocation',
-          label: 'Hong Kong & Macau — Slot Allocation Plan & EC-Final Rules',
+          label: 'Hong Kong & Macao — Slot Allocation Plan & EC-Final Rules',
         },
       ],
     },
