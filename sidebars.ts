@@ -2,6 +2,7 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 // Curated sidebar for the 2026–27 season (51st ICPC Asia EC).
 // Labels are kept short so the sidebar stays scannable; full titles live on each page.
+// Each regional site groups its slot allocation plan and invitation/registration documents.
 const sidebars: SidebarsConfig = {
   mainSidebar: [
     {
@@ -27,6 +28,11 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: 'doc',
+          id: '51/online-registration',
+          label: 'Registration Notice',
+        },
+        {
+          type: 'doc',
           id: '51/online-1-precontest-announcement',
           label: 'Contest 1 — Pre-Contest Announcement',
         },
@@ -44,44 +50,143 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         {
-          type: 'doc',
-          id: '51/xian-slot-allocation',
-          label: "Xi'an — Slot Allocation Plan",
+          type: 'category',
+          label: "Xi'an",
+          collapsible: true,
+          collapsed: true,
+          items: [
+            {
+              type: 'doc',
+              id: '51/xian-slot-allocation',
+              label: 'Slot Allocation Plan',
+            },
+            {
+              type: 'doc',
+              id: '51/xian-invitation-guide',
+              label: 'Invitation Letter & Participation Guide',
+            },
+          ],
         },
         {
-          type: 'doc',
-          id: '51/chengdu-slot-allocation',
-          label: 'Chengdu — Slot Allocation Plan',
+          type: 'category',
+          label: 'Chengdu',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            {
+              type: 'doc',
+              id: '51/chengdu-slot-allocation',
+              label: 'Slot Allocation Plan',
+            },
+            {
+              type: 'doc',
+              id: '51/chengdu-invitation-guide',
+              label: 'Invitation Letter & Registration Guide',
+            },
+          ],
         },
         {
-          type: 'doc',
-          id: '51/wuhan-slot-allocation',
-          label: 'Wuhan — Slot Allocation Plan',
+          type: 'category',
+          label: 'Wuhan',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            {
+              type: 'doc',
+              id: '51/wuhan-slot-allocation',
+              label: 'Slot Allocation Plan',
+            },
+            {
+              type: 'doc',
+              id: '51/wuhan-invitation-guide',
+              label: 'Invitation Letter & Registration Guide',
+            },
+          ],
         },
         {
-          type: 'doc',
-          id: '51/nanjing-slot-allocation',
-          label: 'Nanjing — Slot Allocation Plan',
+          type: 'category',
+          label: 'Nanjing',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            {
+              type: 'doc',
+              id: '51/nanjing-slot-allocation',
+              label: 'Slot Allocation Plan',
+            },
+            {
+              type: 'doc',
+              id: '51/nanjing-invitation-guide',
+              label: 'Invitation Letter & Registration Guide',
+            },
+          ],
         },
         {
-          type: 'doc',
-          id: '51/shenyang-slot-allocation',
-          label: 'Shenyang — Slot Allocation Plan',
+          type: 'category',
+          label: 'Shenyang',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            {
+              type: 'doc',
+              id: '51/shenyang-slot-allocation',
+              label: 'Slot Allocation Plan',
+            },
+            {
+              type: 'doc',
+              id: '51/shenyang-invitation',
+              label: 'Invitation Letter',
+            },
+          ],
         },
         {
-          type: 'doc',
-          id: '51/shanghai-slot-allocation',
-          label: 'Shanghai — Slot Allocation Plan',
+          type: 'category',
+          label: 'Shanghai',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            {
+              type: 'doc',
+              id: '51/shanghai-slot-allocation',
+              label: 'Slot Allocation Plan',
+            },
+            {
+              type: 'doc',
+              id: '51/shanghai-invitation-guide',
+              label: 'Invitation Letter & Registration Guide',
+            },
+          ],
         },
         {
-          type: 'doc',
-          id: '51/nanchang-slot-allocation',
-          label: 'Nanchang — Slot Allocation Plan',
+          type: 'category',
+          label: 'Nanchang',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            {
+              type: 'doc',
+              id: '51/nanchang-slot-allocation',
+              label: 'Slot Allocation Plan',
+            },
+            {
+              type: 'doc',
+              id: '51/nanchang-invitation-guide',
+              label: 'Invitation Letter & Participation Guide',
+            },
+          ],
         },
         {
-          type: 'doc',
-          id: '51/hk-slot-allocation',
-          label: 'Hong Kong & Macao — Slot Allocation Plan & EC-Final Rules',
+          type: 'category',
+          label: 'Hong Kong & Macao',
+          collapsible: true,
+          collapsed: true,
+          items: [
+            {
+              type: 'doc',
+              id: '51/hk-slot-allocation',
+              label: 'Slot Allocation Plan & EC-Final Rules',
+            },
+          ],
         },
       ],
     },
