@@ -12,7 +12,7 @@ An unofficial, community-driven English information site for the ICPC Asia EC re
 | :--- | :--- |
 | Overview (`docs/intro.mdx`) | Start Here links, combined 2026–27 ICPC Asia EC and CCPC calendar, season summaries, disclaimer |
 | Glossary (`docs/glossary.mdx`) | Translation conventions and key ICPC Asia EC and CCPC terms |
-| ICPC Asia EC (`docs/51/`) | Online Contest handbook and announcements, regional slot allocation plans and invitation guides, EC-Final documents, Archive |
+| ICPC Asia EC (`docs/icpc/51/`) | Online Contest handbook and announcements, regional slot allocation plans and invitation guides, EC-Final documents, Archive |
 | CCPC Overview (`docs/ccpc.mdx`) | Season structure, eligibility, format, ranking, and awards |
 | CCPC — 2026–27 Season (`docs/ccpc/12/`) | 2026 Contest Schedule, Online Contest Notice, Contestant Handbook |
 | CCPC — Rules (`docs/ccpc/rules/`) | Basic Rules, Misconduct and Penalties, Problem Setting and Judging Rules |

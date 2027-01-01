@@ -13,7 +13,7 @@ body:
     attributes:
       label: Page
       description: The URL or path of the English page on this site.
-      placeholder: https://hkucpc.github.io/icpc-aec-info/51/xian-slot-allocation
+      placeholder: https://hkucpc.github.io/icpc-aec-info/icpc/51/xian-slot-allocation
     validations:
       required: true
   - type: textarea

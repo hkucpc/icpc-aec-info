@@ -29,22 +29,22 @@ const sidebars: SidebarsConfig = {
           items: [
             {
               type: 'doc',
-              id: '51/online-handbook',
+              id: 'icpc/51/online-handbook',
               label: 'Contestant Handbook',
             },
             {
               type: 'doc',
-              id: '51/online-registration',
+              id: 'icpc/51/online-registration',
               label: 'Registration Notice',
             },
             {
               type: 'doc',
-              id: '51/online-1-precontest-announcement',
+              id: 'icpc/51/online-1-precontest-announcement',
               label: 'Contest 1 — Pre-Contest Announcement',
             },
             {
               type: 'doc',
-              id: '51/online-2-precontest-announcement',
+              id: 'icpc/51/online-2-precontest-announcement',
               label: 'Contest 2 — Pre-Contest Announcement',
             },
           ],
@@ -63,12 +63,12 @@ const sidebars: SidebarsConfig = {
               items: [
                 {
                   type: 'doc',
-                  id: '51/xian-slot-allocation',
+                  id: 'icpc/51/xian-slot-allocation',
                   label: 'Slot Allocation Plan',
                 },
                 {
                   type: 'doc',
-                  id: '51/xian-invitation-guide',
+                  id: 'icpc/51/xian-invitation-guide',
                   label: 'Invitation Letter & Participation Guide',
                 },
               ],
@@ -81,12 +81,12 @@ const sidebars: SidebarsConfig = {
               items: [
                 {
                   type: 'doc',
-                  id: '51/chengdu-slot-allocation',
+                  id: 'icpc/51/chengdu-slot-allocation',
                   label: 'Slot Allocation Plan',
                 },
                 {
                   type: 'doc',
-                  id: '51/chengdu-invitation-guide',
+                  id: 'icpc/51/chengdu-invitation-guide',
                   label: 'Invitation Letter & Registration Guide',
                 },
               ],
@@ -99,12 +99,12 @@ const sidebars: SidebarsConfig = {
               items: [
                 {
                   type: 'doc',
-                  id: '51/wuhan-slot-allocation',
+                  id: 'icpc/51/wuhan-slot-allocation',
                   label: 'Slot Allocation Plan',
                 },
                 {
                   type: 'doc',
-                  id: '51/wuhan-invitation-guide',
+                  id: 'icpc/51/wuhan-invitation-guide',
                   label: 'Invitation Letter & Registration Guide',
                 },
               ],
@@ -117,12 +117,12 @@ const sidebars: SidebarsConfig = {
               items: [
                 {
                   type: 'doc',
-                  id: '51/nanjing-slot-allocation',
+                  id: 'icpc/51/nanjing-slot-allocation',
                   label: 'Slot Allocation Plan',
                 },
                 {
                   type: 'doc',
-                  id: '51/nanjing-invitation-guide',
+                  id: 'icpc/51/nanjing-invitation-guide',
                   label: 'Invitation Letter & Registration Guide',
                 },
               ],
@@ -135,12 +135,12 @@ const sidebars: SidebarsConfig = {
               items: [
                 {
                   type: 'doc',
-                  id: '51/shenyang-slot-allocation',
+                  id: 'icpc/51/shenyang-slot-allocation',
                   label: 'Slot Allocation Plan',
                 },
                 {
                   type: 'doc',
-                  id: '51/shenyang-invitation',
+                  id: 'icpc/51/shenyang-invitation',
                   label: 'Invitation Letter',
                 },
               ],
@@ -153,12 +153,12 @@ const sidebars: SidebarsConfig = {
               items: [
                 {
                   type: 'doc',
-                  id: '51/shanghai-slot-allocation',
+                  id: 'icpc/51/shanghai-slot-allocation',
                   label: 'Slot Allocation Plan',
                 },
                 {
                   type: 'doc',
-                  id: '51/shanghai-invitation-guide',
+                  id: 'icpc/51/shanghai-invitation-guide',
                   label: 'Invitation Letter & Registration Guide',
                 },
               ],
@@ -171,12 +171,12 @@ const sidebars: SidebarsConfig = {
               items: [
                 {
                   type: 'doc',
-                  id: '51/nanchang-slot-allocation',
+                  id: 'icpc/51/nanchang-slot-allocation',
                   label: 'Slot Allocation Plan',
                 },
                 {
                   type: 'doc',
-                  id: '51/nanchang-invitation-guide',
+                  id: 'icpc/51/nanchang-invitation-guide',
                   label: 'Invitation Letter & Participation Guide',
                 },
               ],
@@ -189,7 +189,7 @@ const sidebars: SidebarsConfig = {
               items: [
                 {
                   type: 'doc',
-                  id: '51/hk-slot-allocation',
+                  id: 'icpc/51/hk-slot-allocation',
                   label: 'Slot Allocation Plan & EC-Final Rules',
                 },
               ],
@@ -204,17 +204,17 @@ const sidebars: SidebarsConfig = {
           items: [
             {
               type: 'doc',
-              id: '51/ecf-slot-allocation',
+              id: 'icpc/51/ecf-slot-allocation',
               label: 'Slot Allocation Plan',
             },
             {
               type: 'doc',
-              id: '51/ecf-qualification-announcement',
+              id: 'icpc/51/ecf-qualification-announcement',
               label: 'Slot Announcement & Qualifying Team List',
             },
             {
               type: 'doc',
-              id: '51/ecf-registration-hotel-guide',
+              id: 'icpc/51/ecf-registration-hotel-guide',
               label: 'Invitation, Registration & Hotel Booking Guide',
             },
           ],
@@ -227,7 +227,7 @@ const sidebars: SidebarsConfig = {
           items: [
             {
               type: 'doc',
-              id: '51/oms-macos',
+              id: 'icpc/51/oms-macos',
               label: 'OMS macOS Application Form (suspended)',
             },
           ],

@@ -15,8 +15,8 @@ Be respectful and assume good faith; keep discussions focused on the documents a
 
 | Path | What lives there |
 | :--- | :--- |
-| `docs/` | Site pages. `docs/intro.mdx` (Overview) and `docs/glossary.mdx` (Glossary) are site-authored; ICPC Asia EC season translations live under `docs/<season>/` (currently `docs/51/`), and CCPC pages under `docs/ccpc.mdx`, `docs/ccpc/<season>/` (currently `docs/ccpc/12/`), and `docs/ccpc/rules/` |
-| `docs/51/assets/` | Images referenced by translated ICPC pages (WebP); put CCPC images in the matching `docs/ccpc/<season>/assets/` directory |
+| `docs/` | Site pages. `docs/intro.mdx` (Overview) and `docs/glossary.mdx` (Glossary) are site-authored; ICPC Asia EC season translations live under `docs/icpc/<season>/` (currently `docs/icpc/51/`), and CCPC pages under `docs/ccpc.mdx`, `docs/ccpc/<season>/` (currently `docs/ccpc/12/`), and `docs/ccpc/rules/` |
+| `docs/icpc/51/assets/` | Images referenced by translated ICPC pages (WebP); put CCPC images in the matching `docs/ccpc/<season>/assets/` directory |
 | `sidebars.ts` | Sidebar order and labels — every page must be listed here |
 | `sync/notices.json` | Triage list of official notices that are not translated (`pending` / `ignored`); top-level fields cover ICPC Asia EC, the `ccpc` object covers CCPC |
 | `sync/state.json` | Snapshot hashes of tracked official sources (ICPC Asia EC and CCPC) |
@@ -38,7 +38,7 @@ Be respectful and assume good faith; keep discussions focused on the documents a
 
 1. Fork the repository and create a branch: `git checkout -b translate/<short-slug>` (or `fix/<slug>`, `site/<slug>`).
 2. Add the page:
-   - ICPC Asia EC: `docs/51/<slug>.mdx`
+   - ICPC Asia EC: `docs/icpc/<season>/<slug>.mdx` (currently `docs/icpc/51/<slug>.mdx`)
    - CCPC season documents: `docs/ccpc/<season>/<slug>.mdx` (for example `docs/ccpc/12/online-notice.mdx`)
    - CCPC rules: `docs/ccpc/rules/<slug>.mdx`
 3. List the page in `sidebars.ts`. If the notice belongs on the season calendar, link it from `docs/intro.mdx` as well (and from `docs/ccpc.mdx` for CCPC documents).
@@ -149,7 +149,7 @@ The `Sync official notices` workflow (`.github/workflows/sync-notices.yml`) runs
 
 ### Adding a notice
 
-1. Translate the notice into the right directory (`docs/51/` for ICPC Asia EC; `docs/ccpc/<season>/` or `docs/ccpc/rules/` for CCPC) and add the front matter fields above plus the `> [Original Chinese version](...)` link.
+1. Translate the notice into the right directory (`docs/icpc/<season>/` for ICPC Asia EC; `docs/ccpc/<season>/` or `docs/ccpc/rules/` for CCPC) and add the front matter fields above plus the `> [Original Chinese version](...)` link.
 2. List the page in `sidebars.ts` and link it from `docs/intro.mdx` (or `docs/ccpc.mdx`) if it belongs in the season calendar.
 3. For a notice that will not be translated, add an entry to the relevant section of `sync/notices.json` instead.
 4. Run `npm run check:metadata` and `npm run sync:update` (which records the new snapshot), then `npm run build`.
@@ -158,7 +158,7 @@ The `Sync official notices` workflow (`.github/workflows/sync-notices.yml`) runs
 
 When a new season starts — for example, the 52nd ICPC season in 2027–28 or the 13th CCPC in 2027–28:
 
-1. Create `docs/<season>/` for ICPC Asia EC and/or `docs/ccpc/<n>/` for CCPC, and update `sidebars.ts`, `docs/intro.mdx`, `docs/ccpc.mdx`, and the README site structure table.
+1. Create `docs/icpc/<season>/` for ICPC Asia EC and/or `docs/ccpc/<n>/` for CCPC, and update `sidebars.ts`, `docs/intro.mdx`, `docs/ccpc.mdx`, and the README site structure table.
 2. Move superseded pages to an Archive category instead of deleting them.
 3. Update `season` and `since` in `sync/notices.json` (both the top-level ICPC section and the `ccpc` section), and prune triage entries for the old season.
 4. Run `npm run sync:update` to refresh `sync/state.json`; entries for sources that are no longer tracked are dropped automatically.
