@@ -52,5 +52,11 @@
       "status": "ignored",
       "reason": "List of World Finals teams; not a translation target."
     }
-  ]
+  ],
+  "ccpc": {
+    "season": "2026–27",
+    "since": "2026-06-01",
+    "reviewed": "2027-01-01",
+    "notices": []
+  }
 }

@@ -1,0 +1,195 @@
+---
+description: "2026 CCPC Online Contestant Handbook: OMS setup, hardware and camera requirements, identity checks, virtual print, permitted and prohibited items, and troubleshooting."
+source_kind: official
+source_url: "https://ccpc.io/uploads/20260909/2026CCPC%E5%8F%82%E8%B5%9B%E6%89%8B%E5%86%8C20260828.pdf"
+source_published: "2026-09-09"
+---
+
+# 2026 CCPC Online Contestant Handbook
+
+> [Original Chinese version](https://ccpc.io/uploads/20260909/2026CCPC%E5%8F%82%E8%B5%9B%E6%89%8B%E5%86%8C20260828.pdf) (published September 9, 2026)
+
+_Translator's note: the official PDF is the 28 August 2026 version linked from the [2026 CCPC Online Contest Notice](./online-notice). Screenshots (Figures 1–4) are omitted here; the text and tables are translated in full._
+
+## Contents
+
+1. Before the contest — 1.1 Test the proctoring environment; 1.2 Hardware checks; 1.3 Check login information; 1.4 No warm-up contest
+2. Official contest — 2.1 Contest time; 2.2 Eligibility review; 2.3 Identity verification; 2.4 Virtual print; 2.5 Online questions; 2.6 Troubleshooting; 2.7 Permitted items; 2.8 Prohibited items; 2.9 Other important notes; 2.10 Restroom breaks
+- Appendix 1: Contest notes — problems and solutions; machine replacement when the first camera fails; recovery when the second camera fails
+
+## 1. Before the contest
+
+### 1.1 Test the proctoring environment of the contest platform
+
+Please download the latest proctoring client (**V2.1.3**).
+
+:::caution
+Using macOS is not recommended for this contest. If problems occur because macOS is used, you bear the consequences yourself.
+:::
+
+Complete the local test of your exam conditions following the *OMS User Self-Test Process*. If the test passes, your setup meets the contest and proctoring requirements.
+
+| Item | Details |
+| :--- | :--- |
+| OMS proctoring system download | https://oms.pintia.cn/home/downloads |
+| OMS user self-test process | https://oms.pintia.cn/download-oms-client?tab=self-check |
+| Tutorial video: *How to Set Up the OMS Proctoring System* (《如何搞定 OMS 监考系统》) | https://www.bilibili.com/video/BV1cV41167iS/?vd_source=8b9402eec864e00a236969dc0b804458 |
+| Supplementary video: *OMS Pitfall Guide* (《OMS 踩坑排雷攻略》) | https://www.bilibili.com/video/BV1Aq4y1m72G/?vd_source=8b9402eec864e00a236969dc0b804458 |
+
+### 1.2 Hardware checks
+
+| Check | Requirement |
+| :--- | :--- |
+| Contest location | Members of the same team must be in the same place; different teams must be more than 3 meters apart. If teams are too close, the contest may not be possible. |
+| Computers and peripherals | Each member of each team must use 1 computer, 1 monitor, and 1 set of mouse and keyboard; ensure the network works and install the proctoring environment and required IDEs. Note: clear the project list on the contest machine before the contest, and do not open existing code, to avoid unnecessary problems. |
+| Submission permission | Only the host machine logged in by the team captain may be used to write, debug, and submit code; other members may only view. Team members may take turns using the host machine. |
+| External monitor for laptops | A laptop may use an external monitor, but only 1 monitor may be active. If the external monitor and the laptop screen are on at the same time, it is judged as cheating; to reduce false cheating judgments, external monitors are not recommended. |
+| Camera setup | In principle, each member of each team must have 2 cameras. The front camera must show the member's face and the rear camera. The rear camera is a phone placed slightly higher and behind at an angle. The captain's phone must show all 3 team members and the desktop environment at the same time. Every member must keep both hands in view of at least one camera at all times, and the screen of every computer in use must appear in at least one rear camera. |
+| Camera failure handling | If two members' phones fail and cannot be recovered, the rear camera may use only 1 member's phone, but all three members, their hands, and the desktop environment must remain in view at all times during the contest. |
+| Network test | Test the network speed at the contest location. Considering the large traffic of multiple video streams, it is recommended to prepare a backup connection, such as a phone hotspot. |
+
+### 1.3 Check login information
+
+The login screen of the proctoring mini program requires your exam number and your real name. Make sure your input method can enter both correctly.
+
+### 1.4 No warm-up contest
+
+Please note that **no warm-up contest** is held for this Online Contest.
+
+## 2. Official contest
+
+### 2.1 Contest time
+
+The official contest is on **19 September 2026, 13:00–18:00 (UTC+8)**, lasting 5 hours. Please prepare your contest software and hardware half an hour in advance.
+
+### 2.2 Eligibility review of contestants
+
+30 minutes before the contest (12:30 on 19 September 2026), all team members must complete the login request and wait for proctor verification.
+
+### 2.3 Identity verification
+
+After the contest starts, proctors will verify team members' student ID cards by video.
+
+| Situation | Accepted materials |
+| :--- | :--- |
+| Normal | Student ID card |
+| Student ID card lost, or first-year students who have not yet received one | A campus card showing photo, name, and student number; or a "certificate signed by the coach + identity card" |
+
+:::tip
+Set your phone volume to maximum and watch for pop-up messages in the contest window.
+:::
+
+### 2.4 Using the virtual print function
+
+The virtual print function lets multiple members of the same team share code. The team captain creates a new print on their host machine; other members can view the virtual print document on their own machines.
+
+| Step | Operation |
+| :--- | :--- |
+| Step 1 | Enter the contest problem set and click "Virtual Print" (虚拟打印) in the left navigation bar. |
+| Step 2 | Click the icon next to the team name to view team members' permission information. |
+| Step 3 | Click "New Print" (新建打印) in the upper right corner, enter text in the pop-up box, and submit. |
+| Step 4 | After the new print is created, all team members can see it in the print list; click to view the code. |
+
+:::danger Important
+Only the host machine logged in by the team captain may be used to write, debug, and submit code. Other members' machines may only be used to view problems, view code, and view the ranking; they must not do anything else. In particular, opening any application or posting in the discussion board is strictly prohibited and is treated as cheating. All three members may use the captain's computer.
+:::
+
+### 2.5 Online questions about problems
+
+If you have a question about a problem, the captain's host machine can enter the contest problem set and click "Discussion Board" (讨论版) in the left navigation bar to ask the problem author directly. If a problem statement is modified, it will be announced to all teams by pop-up and pinned in the discussion board.
+
+### 2.6 Troubleshooting
+
+| Type | Handling |
+| :--- | :--- |
+| Equipment failure of a single team | Follow the *Contest Notes* procedure (Appendix 1). During resolution, keep at least one video stream (front or rear camera) working, following the "let me always see you" principle. |
+| Power outage or network outage | The on-site university supervisor/volunteer tells students to stay seated and wait for the issue to be resolved; contest time is not extended. |
+| Contest platform technical failure | The solution will be announced in the QQ group "CCPC Coaches Group" (215089433); the on-site university supervisor/volunteer will inform students. |
+
+### 2.7 Permitted items
+
+| No. | Permitted |
+| :--- | :--- |
+| 1 | Printed materials may be consulted. |
+| 2 | The calculator app built into Windows may be used. |
+| 3 | New blank Excel, Word, and similar documents may be created. |
+
+### 2.8 Prohibited items
+
+| No. | Prohibited |
+| :--- | :--- |
+| 1 | Leaving the venue within 15 minutes after the contest starts is prohibited. |
+| 2 | Using virtual machines is prohibited. |
+| 3 | Using dual screens is prohibited, whether or not the second screen is on. |
+| 4 | Wearing Bluetooth earphones, smart watches, or other electronic devices is prohibited. |
+| 5 | Touching USB ports during the contest is prohibited. |
+| 6 | Accessing any non-designated website in any form is prohibited. |
+| 7 | Using any form of instant messaging tool is prohibited. |
+| 8 | Opening any electronic material stored on the machine in advance is prohibited. |
+| 9 | Using any electronic translation function is prohibited. |
+| 10 | Talking to anyone other than proctors and teammates is prohibited. |
+| 11 | Refusing proctors' inspection requests is prohibited. |
+| 12 | Closing cameras or the proctoring client without permission during inspection is strictly prohibited. |
+| 13 | Using any assistance feature at or above the level of a programming beginner is prohibited — including but not limited to large language models (LLMs), smart completion tools other than dictionary lookups, and intelligent program analysis tools. |
+
+### 2.9 Other important notes
+
+:::danger Important
+Both hands must remain visible in at least one camera at all times throughout the contest.
+:::
+
+### 2.10 Restroom breaks during the contest
+
+| Stage | Requirement |
+| :--- | :--- |
+| Before leaving | The on-site university supervisor/volunteer reports in the WeChat proctoring group: "university team contestant name going to restroom". |
+| Permission needed | No proctor permission is needed; you may go to the restroom on your own, without being followed by camera. |
+| Return time | Return within 10 minutes. |
+| After returning | The on-site university supervisor/volunteer reports to the proctor in the WeChat group: "university team contestant name returned from restroom". |
+| Headcount limit | At most 1 contestant may go to the same restroom at the same time. |
+
+## Appendix 1: Contest notes
+
+Contestants under dual-camera proctoring must complete the following steps to enter the contest interface:
+
+| Step | Operation |
+| :--- | :--- |
+| Step 1: Complete the self-test | Complete the self-test as required at https://pintia.cn/download-oms-client?tab=self-check. The code for this step is `while ( 自测==无 ) { 自测; }`, thank you. Any problems caused by not completing the self-test are your own responsibility. |
+| Step 2: Get the exam number | Before the contest, you will receive your exam number and contest code from your university's coach. |
+| Step 3: Login request | The proctoring system accepts login requests starting 1 hour before the contest. Scan the contest code with WeChat, fill in the required information, and submit the login request; you will then be logged in automatically. Do not do anything else after logging in; wait for the proctor to verify your documents. |
+| Step 4: Enter the contest | If everything goes smoothly, you enter the contest page directly and wait for the contest to start. Note: do not do anything else after logging in; after logging in for the official contest and before the contest starts, do not touch the mouse or keyboard. |
+
+### Problems that may occur and how to handle them
+
+| Problem | Solution |
+| :--- | :--- |
+| 1. No contest code | Contact your university's coach. For this contest, only coaches need to join the proctoring group; if a member has a problem, report it to the coach first. |
+| 2. After entering the mini program and entering the exam number and real name, it shows "contestant does not exist" | First check whether the exam number is the one given by the coach, then whether it was entered correctly. If both are correct, ask the coach to call the online proctor in the WeChat proctoring group, post a screenshot of the error message, and ask the proctor to check the contest information. |
+| 3. Login request submitted but review failed | Online proctors generally give a reason when rejecting a request. Three common reasons are "no face", "no document", and "turned too dizzily". To pass in one try, the photo must show the contestant's full face, and the held document must not be too blurry. When recording the surrounding video, stand still and turn slowly 360 degrees so the proctor can see the surroundings clearly. Note that the video records sound: if the proctor hears someone talking, the environment will also be judged unqualified. For teams contesting in a university-organized venue, keep enough distance between teams so that if teams can hear each other, the recording device can also pick up the conversation. |
+| 4. Review passed but the client does not respond | Do not close the OMS client after submitting the request. The client generates a different QR code each time it starts; if the scanned code is not the same as the client code currently displayed, login will not succeed. Members can only take a new photo and submit the request again. |
+| 5. Logged in to the OMS client but it crashes | Check the microphone permission on the computer and enable it. If it still does not work, change machines. Such problems can be found and solved during the self-test; if they occur, it means no self-test was done before the contest, and you bear the consequences. |
+| 6. First camera window is black | Usually antivirus software such as Huorong has taken control of the camera. Kill the antivirus software immediately. Note: all operations must be done in front of the second camera (phone). If it still does not work, only the standard machine replacement procedure applies. |
+| 7. Second camera is black | It is very important that the second camera phone appears in the first camera's view. The system records the second camera going black itself, proving that no helper secretly turned off the second camera phone. |
+
+### Supplementary note: machine replacement procedure when the first camera fails
+
+| Step | Requirement |
+| :--- | :--- |
+| 1 | The proctor reminds the members by pop-up or direct call, and asks the coach in the proctoring group to open their video toward the affected team. |
+| 2 | After getting permission, the members shut down the computer in front of the second camera, change machines, and start the OMS client. |
+| 3 | Close the second-camera mini program, take a new photo, and submit the login request again. |
+
+### Supplementary note: recovery procedure when the second camera fails
+
+| Step | Requirement |
+| :--- | :--- |
+| 1 | When the proctor sends a pop-up reminding members to turn on the second camera, click confirm immediately (within 2 seconds). |
+| 2 | Move the mouse to the lower right corner of the OMS client; a QR code appears on hover. |
+| 3 | Restart the mini program on the phone, scan the code, and choose the recovery option. |
+| 4 | If repeated attempts fail, write "re-login" (重新登录) on paper, show it clearly to the proctor in front of the first camera, and call the coach. |
+| 5 | The coach must contact the proctor in the proctoring group and turn on video to film the affected team. |
+| 6 | The team may now restart the mini program and the OMS client, take a new photo, and submit the login request again. |
+
+:::tip Friendly reminder
+It is best to keep the phone connected to a charger. If the phone tends to shut down automatically from overheating, prepare a spare phone. To avoid being wrongly judged for cheating, perform all phone operations in front of the first camera, leaving evidence of your innocence.
+:::

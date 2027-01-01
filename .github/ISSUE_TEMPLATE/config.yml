@@ -3,6 +3,9 @@ contact_links:
   - name: Official ICPC Asia EC notices
     url: https://icpc.pku.edu.cn/tzgg/index.htm
     about: The official Chinese notices always take precedence.
+  - name: Official CCPC site
+    url: https://ccpc.io/
+    about: Official CCPC notices, contest schedule, and rules (in Chinese).
   - name: Glossary and translation conventions
     url: https://hkucpc.github.io/icpc-aec-info/glossary
     about: Terminology used on this site.

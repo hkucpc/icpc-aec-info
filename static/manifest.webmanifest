@@ -1,7 +1,7 @@
 {
-  "name": "ICPC Asia EC Info",
-  "short_name": "ICPC EC Info",
-  "description": "Unofficial English translations of ICPC Asia EC notices, handbooks, and slot allocation plans.",
+  "name": "ICPC Asia EC & CCPC Info",
+  "short_name": "ICPC & CCPC Info",
+  "description": "Unofficial English translations of ICPC Asia EC and CCPC notices, handbooks, rules, and schedules.",
   "start_url": "/icpc-aec-info/",
   "scope": "/icpc-aec-info/",
   "display": "standalone",

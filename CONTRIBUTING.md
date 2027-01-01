@@ -1,6 +1,6 @@
-# Contributing to ICPC Asia EC Info
+# Contributing to ICPC Asia EC & CCPC Info
 
-Thanks for helping! This site publishes unofficial English translations of ICPC Asia EC notices for international contestants, coaches, and volunteers. Translations are produced by volunteers and may contain errors — **the official Chinese documents always take precedence**.
+Thanks for helping! This site publishes unofficial English translations of ICPC Asia EC and CCPC notices for international contestants, coaches, and volunteers. Translations are produced by volunteers and may contain errors — **the official Chinese documents always take precedence**.
 
 ## Ways to help
 
@@ -15,12 +15,12 @@ Be respectful and assume good faith; keep discussions focused on the documents a
 
 | Path | What lives there |
 | :--- | :--- |
-| `docs/` | Site pages. `docs/intro.mdx` (Overview) and `docs/glossary.mdx` (Glossary) are site-authored; season translations live under `docs/<season>/` (currently `docs/51/`) |
-| `docs/51/assets/` | Images referenced by translated pages (WebP) |
+| `docs/` | Site pages. `docs/intro.mdx` (Overview) and `docs/glossary.mdx` (Glossary) are site-authored; ICPC Asia EC season translations live under `docs/<season>/` (currently `docs/51/`), and CCPC pages under `docs/ccpc.mdx`, `docs/ccpc/<season>/` (currently `docs/ccpc/12/`), and `docs/ccpc/rules/` |
+| `docs/51/assets/` | Images referenced by translated ICPC pages (WebP); put CCPC images in the matching `docs/ccpc/<season>/assets/` directory |
 | `sidebars.ts` | Sidebar order and labels — every page must be listed here |
-| `sync/notices.json` | Triage list of official notices that are not translated (`pending` / `ignored`) |
-| `sync/state.json` | Snapshot hashes of tracked official sources |
-| `scripts/sync.mjs` | Metadata validation and official-notice synchronization (`scripts/lib/` holds helpers) |
+| `sync/notices.json` | Triage list of official notices that are not translated (`pending` / `ignored`); top-level fields cover ICPC Asia EC, the `ccpc` object covers CCPC |
+| `sync/state.json` | Snapshot hashes of tracked official sources (ICPC Asia EC and CCPC) |
+| `scripts/sync.mjs` | Metadata validation and official-notice synchronization (`scripts/lib/docs.mjs`, `official.mjs` for ICPC Asia EC, `ccpc.mjs` for CCPC) |
 | `static/img/`, `src/css/custom.css` | Brand assets and theme styling |
 | `.github/workflows/` | Deploy, PR test build, and the weekly notice sync check |
 | `.nvmrc` | Node.js version used by CI (Node 24) |
@@ -32,13 +32,16 @@ Be respectful and assume good faith; keep discussions focused on the documents a
 3. Comment on the issue to claim it; a maintainer will assign it to you.
 4. Open a pull request and reference the issue (`Closes #123`).
 
-`npm run sync` also reports official notices that are neither translated nor triaged; maintainers turn those into issues.
+`npm run sync` also reports official notices from either contest that are neither translated nor triaged; maintainers turn those into issues.
 
 ## Translation workflow
 
 1. Fork the repository and create a branch: `git checkout -b translate/<short-slug>` (or `fix/<slug>`, `site/<slug>`).
-2. Add the page under `docs/51/<slug>.mdx` with the front matter and source link shown below.
-3. List the page in `sidebars.ts`. If the notice belongs on the season calendar, link it from `docs/intro.mdx` as well.
+2. Add the page:
+   - ICPC Asia EC: `docs/51/<slug>.mdx`
+   - CCPC season documents: `docs/ccpc/<season>/<slug>.mdx` (for example `docs/ccpc/12/online-notice.mdx`)
+   - CCPC rules: `docs/ccpc/rules/<slug>.mdx`
+3. List the page in `sidebars.ts`. If the notice belongs on the season calendar, link it from `docs/intro.mdx` as well (and from `docs/ccpc.mdx` for CCPC documents).
 4. Run the checks:
 
    ```bash
@@ -52,6 +55,8 @@ Be respectful and assume good faith; keep discussions focused on the documents a
 5. Open a pull request and fill in the template checklist.
 
 ### Page structure
+
+ICPC Asia EC notice:
 
 ```md
 ---
@@ -70,17 +75,36 @@ _Translator's note: only when something needs explanation._
 Body…
 ```
 
+CCPC notice (article page, with the document's own date when it differs):
+
+```md
+---
+description: "One-sentence summary for search results and social previews."
+source_kind: official
+source_url: "https://ccpc.io/a/<id>.html"
+source_published: "2026-09-09"
+source_dated: "2026-08-25"
+---
+
+# English title of the notice
+
+> [Original Chinese version](https://ccpc.io/a/<id>.html) (published September 9, 2026; document dated August 25, 2026)
+
+Body…
+```
+
 - Use the official English title when the document has one; otherwise translate the Chinese title. Keep the title concise and match the sidebar label.
 - Translate faithfully: do not add advice, and do not omit conditions, deadlines, or exceptions. Anything added for clarity must be marked as a translator's note.
 - Keep university names bilingual where helpful (`English Name (中文名)`). Team and member names stay in Chinese, as published.
 - Preserve the original numbering and table structure. Escape MDX-sensitive characters (`_`, `{`, `}`) in table cells and wrap placeholders in backticks.
-- Images: crop or screenshot the original figure, convert it to WebP (quality ~82–90), save it under `docs/51/assets/`, and reference it with a relative path (`./assets/…`).
+- Images: crop or screenshot the original figure, convert it to WebP (quality ~82–90), save it under the season's `assets/` directory, and reference it with a relative path (`./assets/…`).
 
 ## Conventions
 
 ### Terminology and style
 
-- Follow the [Glossary](docs/glossary.mdx). Key terms: *Online Contest*, *Regional Contest*, *EC-Final*, *ICPC Asia EC Committee*, *Asia EC Regional Contests*, *Mainland China*, *Hong Kong and Macao*, *team captain* (队长), *team leader* (领队老师), *coach*, *qualification slots*, *bonus slots*, *incentive slots*, *support and incentive slots*, *wildcard slots*, *host university*, *problem-setting university*, *exam number*, *exam code*, *WeChat Mini Program*.
+- Follow the [Glossary](docs/glossary.mdx). Key ICPC Asia EC terms: *Online Contest*, *Regional Contest*, *EC-Final*, *ICPC Asia EC Committee*, *Asia EC Regional Contests*, *Mainland China*, *Hong Kong and Macao*, *team captain* (队长), *team leader* (领队老师), *coach*, *qualification slots*, *bonus slots*, *incentive slots*, *support and incentive slots*, *wildcard slots*, *host university*, *problem-setting university*, *exam number*, *exam code*, *WeChat Mini Program*.
+- Key CCPC terms: *Online Contest* (网络赛), *National Contest* (全国赛 / 分站赛), *Women's Division* (女生赛), *Vocational College Division* (高职赛), *Final* (总决赛), *gold/silver/bronze award*, *Excellence Award*, *Fastest Solution Award*, *Best Female Team Award*, *Perseverance Award*, *Best Junior-College Team Award*, *effective team*, *official team*, *starred (unofficial) team*, *team ranking*, *school ranking*, *CNAPS code*.
 - Use American spelling and ASCII hyphens (`-`), not non-breaking hyphens.
 - State times as `13:00 – 18:00 (UTC+8)`.
 - Write dates in prose as `December 22, 2026`; metadata dates use `YYYY-MM-DD`.
@@ -93,9 +117,9 @@ Every page under `docs/` declares where its Chinese original comes from. The fie
 
 | Field | Required | Description |
 | :--- | :--- | :--- |
-| `source_kind` | yes | `official` (an `icpc.pku.edu.cn` notice or PDF), `external` (an official form hosted elsewhere, e.g. Tencent Docs), `unattributed` (a translation whose Chinese original has no public URL), or `original` (a site-authored page such as the Overview and Glossary) |
-| `source_url` | official, external | URL of the Chinese original. For `official`, either `https://icpc.pku.edu.cn/tzgg/<id>.htm` or `https://icpc.pku.edu.cn/docs/YYYY-MM/<id>.pdf` |
-| `source_published` | official (optional for external) | Date the official notice was published (`YYYY-MM-DD`), as shown on the official notice list |
+| `source_kind` | yes | `official` (an `icpc.pku.edu.cn` or `ccpc.io` notice, article, or PDF), `external` (an official form hosted elsewhere, e.g. Tencent Docs), `unattributed` (a translation whose Chinese original has no public URL), or `original` (a site-authored page such as the Overview and Glossary) |
+| `source_url` | official, external | URL of the Chinese original. For `official`: `https://icpc.pku.edu.cn/tzgg/<id>.htm`, `https://icpc.pku.edu.cn/docs/YYYY-MM/<id>.pdf`, `https://ccpc.io/a/<id>.html`, or `https://ccpc.io/uploads/YYYYMMDD/<file>.pdf` (percent-encode non-ASCII characters) |
+| `source_published` | official (optional for external) | Date the official notice was published (`YYYY-MM-DD`). ICPC Asia EC dates follow the official notice list; CCPC dates follow the Beijing publication date of the ccpc.io article |
 | `source_dated` | no | Date printed on the document itself when it differs from `source_published` (`YYYY-MM-DD`) |
 
 - The body links to the original with `> [Original Chinese version](<source_url>) (published Month D, YYYY)`. The annotation must include the publication date (and the document date when `source_dated` is set); `external` sources annotate the host instead, e.g. `(Tencent Docs form)`.
@@ -108,35 +132,35 @@ Every page under `docs/` declares where its Chinese original comes from. The fie
 
 Two files under `sync/` drive the scheduled synchronization check:
 
-- `sync/notices.json` — triage list for official notices of the current season that are deliberately not translated. `since` marks the first day of the season; every notice published on or after that date must be either translated (a page with the matching `source_url`) or listed here with `status: "pending"` (planned) or `"ignored"` (out of scope) and a `reason`.
-- `sync/state.json` — content snapshots (SHA-256) of every tracked `official` source, generated by `npm run sync:update`. For notice pages the snapshot covers the page metadata/text and the attached PDF; for PDF sources it covers the file bytes.
+- `sync/notices.json` — triage list for official notices of the current season that are deliberately not translated. The top-level `season`, `since`, and `notices` cover ICPC Asia EC; the `ccpc` object holds the same fields for CCPC. `since` marks the first day of the season; every notice published on or after that date must be either translated (a page with the matching `source_url`) or listed here with `status: "pending"` (planned) or `"ignored"` (out of scope) and a `reason`.
+- `sync/state.json` — content snapshots (SHA-256) of every tracked `official` source, generated by `npm run sync:update`. For ICPC Asia EC notice pages the snapshot covers the page metadata/text and the attached PDF; for PDF sources it covers the file bytes. For CCPC articles it covers the title, publication time, normalized text, and any linked PDFs; CCPC PDFs are hashed by file bytes.
 
-`npm run sync` fetches the official notice index (`https://icpc.pku.edu.cn/tzgg/index.htm` and its pagination), compares it with the tracked pages and `sync/notices.json`, and checks every tracked source URL. It reports:
+`npm run sync` fetches both official indexes — the ICPC Asia EC notice index (`https://icpc.pku.edu.cn/tzgg/index.htm` and its pagination) and the CCPC article index (`https://ccpc.io/api`, channels for rules, contests, and notices) — compares them with the tracked pages and `sync/notices.json`, and checks every tracked source URL. It reports:
 
-- new official notices that are neither translated nor triaged,
+- new official notices from either contest that are neither translated nor triaged,
 - official notice dates that differ from `source_published`,
-- tracked notices that disappeared from the official index,
+- tracked notices that disappeared from an official index,
 - official sources whose content changed since the recorded snapshot (or are missing from `sync/state.json`),
 - unreachable sources and stale snapshot entries.
 
-It exits `0` when clean, `1` on drift or metadata errors, and `2` when the official site cannot be fetched. Pass `--report <file>` to write the Markdown report to a file.
+It exits `0` when clean, `1` on drift or metadata errors, and `2` when an official site cannot be fetched. Pass `--report <file>` to write the Markdown report to a file.
 
 The `Sync official notices` workflow (`.github/workflows/sync-notices.yml`) runs this check every Monday at 02:00 UTC and on demand via `workflow_dispatch`. On drift it opens an issue titled **Official notice sync report** (or updates the existing one); when the check is clean again it closes that issue.
 
 ### Adding a notice
 
-1. Translate the notice into `docs/51/` and add the front matter fields above plus the `> [Original Chinese version](...)` link.
-2. List the page in `sidebars.ts` and link it from the Overview if it belongs in the season calendar.
-3. For a notice that will not be translated, add an entry to `sync/notices.json` instead.
+1. Translate the notice into the right directory (`docs/51/` for ICPC Asia EC; `docs/ccpc/<season>/` or `docs/ccpc/rules/` for CCPC) and add the front matter fields above plus the `> [Original Chinese version](...)` link.
+2. List the page in `sidebars.ts` and link it from `docs/intro.mdx` (or `docs/ccpc.mdx`) if it belongs in the season calendar.
+3. For a notice that will not be translated, add an entry to the relevant section of `sync/notices.json` instead.
 4. Run `npm run check:metadata` and `npm run sync:update` (which records the new snapshot), then `npm run build`.
 
 ### Season rollover
 
-When a new ICPC season starts (for example, the 52nd season in 2027–28):
+When a new season starts — for example, the 52nd ICPC season in 2027–28 or the 13th CCPC in 2027–28:
 
-1. Create `docs/<season>/` and update `sidebars.ts`, `docs/intro.mdx`, and the README site structure table.
-2. Move superseded pages to the Archive category instead of deleting them.
-3. Update `season` and `since` in `sync/notices.json`, and prune triage entries for the old season.
+1. Create `docs/<season>/` for ICPC Asia EC and/or `docs/ccpc/<n>/` for CCPC, and update `sidebars.ts`, `docs/intro.mdx`, `docs/ccpc.mdx`, and the README site structure table.
+2. Move superseded pages to an Archive category instead of deleting them.
+3. Update `season` and `since` in `sync/notices.json` (both the top-level ICPC section and the `ccpc` section), and prune triage entries for the old season.
 4. Run `npm run sync:update` to refresh `sync/state.json`; entries for sources that are no longer tracked are dropped automatically.
 5. Update assets and metadata that mention the season, such as `static/img/social-card.png` and the site description in `docusaurus.config.ts`.
 
@@ -152,4 +176,4 @@ Open an issue with the [translation error template](https://github.com/hkucpc/ic
 
 ## Questions
 
-Use the [`question` label](https://github.com/hkucpc/icpc-aec-info/issues?q=label%3Aquestion) or comment on the relevant issue. For anything about the contest itself, consult the official ICPC Asia EC site at [icpc.pku.edu.cn](https://icpc.pku.edu.cn/).
+Use the [`question` label](https://github.com/hkucpc/icpc-aec-info/issues?q=label%3Aquestion) or comment on the relevant issue. For anything about a contest itself, consult the official sites — ICPC Asia EC at [icpc.pku.edu.cn](https://icpc.pku.edu.cn/) and CCPC at [ccpc.io](https://ccpc.io/).

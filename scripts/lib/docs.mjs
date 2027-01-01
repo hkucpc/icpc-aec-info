@@ -20,7 +20,7 @@ const SOURCE_KEYS = new Set(['source_kind', 'source_url', 'source_published', 's
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const OFFICIAL_URL =
-  /^https:\/\/icpc\.pku\.edu\.cn\/(?:tzgg\/(?:[0-9a-f]{32}|1119_icpcbjzb_[0-9]+)\.htm|docs\/\d{4}-\d{2}\/[0-9a-f]{32}\.pdf)$/;
+  /^(?:https:\/\/icpc\.pku\.edu\.cn\/(?:tzgg\/(?:[0-9a-f]{32}|1119_icpcbjzb_[0-9]+)\.htm|docs\/\d{4}-\d{2}\/[0-9a-f]{32}\.pdf)|https:\/\/ccpc\.io\/(?:a\/\d+\.html|uploads\/\d{8}\/[^\s)]+\.pdf))$/;
 const EXTERNAL_URL = /^https:\/\/[^\s)]+$/;
 const ORIGINAL_LINK = /\[Original Chinese version\]\(([^)\s]+)\)/g;
 const UNATTRIBUTED_NOTE = 'No public URL is available';
@@ -144,7 +144,7 @@ export function validateDocs(docs, {sidebarSource} = {}) {
       if (typeof url !== 'string' || !url) {
         fail('`source_url` is required for source_kind official');
       } else if (!OFFICIAL_URL.test(url)) {
-        fail(`\`source_url\` is not an ICPC Asia EC notice or PDF URL: ${url}`);
+        fail(`\`source_url\` is not an official ICPC Asia EC or CCPC URL: ${url}`);
       }
       if (published === undefined) {
         fail('`source_published` is required for source_kind official');

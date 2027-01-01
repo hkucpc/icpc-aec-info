@@ -1,5 +1,5 @@
 name: Translation request
-description: Request an English translation of an official ICPC Asia EC notice.
+description: Request an English translation of an official ICPC Asia EC or CCPC notice.
 title: "[Translate] "
 labels:
   - translation
@@ -19,7 +19,7 @@ body:
     id: url
     attributes:
       label: Official notice URL
-      description: A page on icpc.pku.edu.cn, usually https://icpc.pku.edu.cn/tzgg/<id>.htm
+      description: A page on icpc.pku.edu.cn (https://icpc.pku.edu.cn/tzgg/<id>.htm) or ccpc.io (https://ccpc.io/a/<id>.html, or a PDF under https://ccpc.io/uploads/)
       placeholder: https://icpc.pku.edu.cn/tzgg/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.htm
     validations:
       required: true
@@ -37,10 +37,13 @@ body:
       label: Section
       description: Where the translation should appear on the site.
       options:
-        - Online Contest
-        - Regional Contests
-        - EC-Final
-        - Archive
+        - ICPC Asia EC — Online Contest
+        - ICPC Asia EC — Regional Contests
+        - ICPC Asia EC — EC-Final
+        - ICPC Asia EC — Archive
+        - CCPC — Online Contest
+        - CCPC — Season documents
+        - CCPC — Rules
         - Not sure
     validations:
       required: true

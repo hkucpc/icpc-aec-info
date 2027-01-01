@@ -8,8 +8,8 @@ const siteUrl = 'https://hkucpc.github.io';
 const baseUrl = '/icpc-aec-info/';
 
 const config: Config = {
-  title: 'ICPC Asia EC Info',
-  tagline: 'Know the Region. Know the Rules.',
+  title: 'ICPC Asia EC & CCPC Info',
+  tagline: 'Know the Contests. Know the Rules.',
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -118,7 +118,7 @@ const config: Config = {
       tagName: 'meta',
       attributes: {
         name: 'apple-mobile-web-app-title',
-        content: 'ICPC Asia EC Info',
+        content: 'ICPC Asia EC & CCPC Info',
       },
     },
   ],
@@ -130,20 +130,20 @@ const config: Config = {
       {
         name: 'keywords',
         content:
-          'ICPC, ICPC Asia EC, ICPC Asia East Continent, EC-Final, Online Contest, regional contests, slot allocation, contest handbook',
+          'ICPC, ICPC Asia EC, ICPC Asia East Continent, EC-Final, Online Contest, regional contests, slot allocation, contest handbook, CCPC, China Collegiate Programming Contest, CCPC Final, CCPC Basic Rules',
       },
       {name: 'author', content: 'HKU Competitive Programming Community'},
-      {property: 'og:site_name', content: 'ICPC Asia EC Info'},
+      {property: 'og:site_name', content: 'ICPC Asia EC & CCPC Info'},
       {property: 'og:type', content: 'website'},
       {property: 'og:image:width', content: '1200'},
       {property: 'og:image:height', content: '630'},
       {
         property: 'og:image:alt',
-        content: 'ICPC Asia EC Info — Know the Region. Know the Rules.',
+        content: 'ICPC Asia EC & CCPC Info — Know the Contests. Know the Rules.',
       },
       {
         name: 'twitter:image:alt',
-        content: 'ICPC Asia EC Info — Know the Region. Know the Rules.',
+        content: 'ICPC Asia EC & CCPC Info — Know the Contests. Know the Rules.',
       },
     ],
     colorMode: {
@@ -152,15 +152,15 @@ const config: Config = {
     announcementBar: {
       id: 'disclaimer',
       content:
-        'Unofficial community translation — the official Chinese documents always take precedence. <a href="https://icpc.pku.edu.cn/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 600;">Official ICPC Asia EC site <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>',
+        'Unofficial community translation — the official Chinese documents always take precedence. <a href="https://icpc.pku.edu.cn/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 600;">ICPC Asia EC official site <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://ccpc.io/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 600;">CCPC official site <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>',
       backgroundColor: '#1f3d33',
       textColor: '#ffffff',
       isCloseable: false,
     },
     navbar: {
-      title: 'ICPC Asia EC Info',
+      title: 'ICPC Asia EC & CCPC Info',
       logo: {
-        alt: 'ICPC Asia EC Info — home',
+        alt: 'ICPC Asia EC & CCPC Info — home',
         src: 'img/logo.svg',
         width: 32,
         height: 32,
@@ -188,6 +188,10 @@ const config: Config = {
               label: 'ICPC Asia EC (icpc.pku.edu.cn)',
               href: 'https://icpc.pku.edu.cn/',
             },
+            {
+              label: 'CCPC (ccpc.io)',
+              href: 'https://ccpc.io/',
+            },
           ],
         },
         {
@@ -212,7 +216,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `<p><strong>ICPC Asia EC Info</strong> — Know the Region. Know the Rules.</p><p><strong>Disclaimer:</strong> ICPC Asia EC Info is an unofficial, community-driven project and is not affiliated with ICPC Asia EC or the ICPC Foundation. Translations are produced by volunteers and may contain errors; the official Chinese documents always take precedence.</p><p>Copyright © ${new Date().getFullYear()} HKU Competitive Programming Community. Built with Docusaurus.</p>`,
+      copyright: `<p><strong>ICPC Asia EC & CCPC Info</strong> — Know the Contests. Know the Rules.</p><p><strong>Disclaimer:</strong> ICPC Asia EC & CCPC Info is an unofficial, community-driven project and is not affiliated with ICPC Asia EC, the ICPC Foundation, or the CCPC Organizing Committee. Translations are produced by volunteers and may contain errors; the official Chinese documents always take precedence.</p><p>Copyright © ${new Date().getFullYear()} HKU Competitive Programming Community. Built with Docusaurus.</p>`,
     },
     prism: {
       theme: prismThemes.github,
