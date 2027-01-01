@@ -2,7 +2,8 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
 // Curated sidebar for the 2026–27 season (51st ICPC Asia EC and 12th CCPC).
 // Labels are kept short so the sidebar stays scannable; full titles live on each page.
-// Each regional site groups its slot allocation plan and invitation/registration documents.
+// Both contests follow the same shape: an overview page, groups by contest stage,
+// then rules or an archive for superseded documents.
 const sidebars: SidebarsConfig = {
   mainSidebar: [
     {
@@ -21,6 +22,11 @@ const sidebars: SidebarsConfig = {
       collapsible: true,
       collapsed: false,
       items: [
+        {
+          type: 'doc',
+          id: 'icpc',
+          label: 'ICPC Asia EC Overview',
+        },
         {
           type: 'category',
           label: 'Online Contest',
@@ -247,15 +253,10 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: 'category',
-          label: '2026–27 Season',
+          label: 'Online Contest',
           collapsible: true,
           collapsed: false,
           items: [
-            {
-              type: 'doc',
-              id: 'ccpc/12/arrangements',
-              label: '2026 Contest Schedule',
-            },
             {
               type: 'doc',
               id: 'ccpc/12/online-notice',
@@ -265,6 +266,19 @@ const sidebars: SidebarsConfig = {
               type: 'doc',
               id: 'ccpc/12/online-handbook',
               label: 'Contestant Handbook',
+            },
+          ],
+        },
+        {
+          type: 'category',
+          label: 'National Contests',
+          collapsible: true,
+          collapsed: false,
+          items: [
+            {
+              type: 'doc',
+              id: 'ccpc/12/arrangements',
+              label: '2026 Contest Schedule',
             },
           ],
         },
