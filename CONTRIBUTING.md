@@ -104,7 +104,7 @@ Body…
 ### Terminology and style
 
 - Follow the [Glossary](docs/glossary.mdx). Key ICPC Asia EC terms: *Online Contest*, *Regional Contest*, *EC-Final*, *ICPC Asia EC Committee*, *Asia EC Regional Contests*, *Mainland China*, *Hong Kong and Macao*, *team captain* (队长), *team leader* (领队老师), *coach*, *qualification slots*, *bonus slots*, *incentive slots*, *support and incentive slots*, *wildcard slots*, *host university*, *problem-setting university*, *exam number*, *exam code*, *WeChat Mini Program*.
-- Key CCPC terms: *Online Contest* (网络赛), *National Contest* (全国赛 / 分站赛), *Women's Division* (女生赛), *Vocational College Division* (高职赛), *Final* (总决赛), *gold/silver/bronze award*, *Excellence Award*, *Fastest Solution Award*, *Best Female Team Award*, *Perseverance Award*, *Best Junior-College Team Award*, *effective team*, *official team*, *starred (unofficial) team*, *team ranking*, *school ranking*, *CNAPS code*.
+- Key CCPC terms: *Online Contest* (网络赛), *National Contest* (全国赛 / 分站赛), *XX Site* (e.g. Changchun Site; names follow CCPC award certificates), *Girls' Session* (女生专场 / 女生赛), *Special Session for Higher Vocational Colleges* (高职专场 / 高职赛), *Final* (总决赛), *gold/silver/bronze award*, *Excellence Award*, *Fastest Solution Award*, *Best Female Team Award*, *Perseverance Award*, *Best Junior-College Team Award*, *effective team*, *official team*, *starred (unofficial) team*, *team ranking*, *school ranking*, *CNAPS code*.
 - Use American spelling and ASCII hyphens (`-`), not non-breaking hyphens.
 - State times as `13:00 – 18:00 (UTC+8)`.
 - Write dates in prose as `December 22, 2026`; metadata dates use `YYYY-MM-DD`.
