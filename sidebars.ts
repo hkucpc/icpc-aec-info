@@ -189,7 +189,7 @@ const sidebars: SidebarsConfig = {
             },
             {
               type: 'category',
-              label: 'Hong Kong & Macao',
+              label: 'Hong Kong',
               collapsible: true,
               collapsed: true,
               items: [
