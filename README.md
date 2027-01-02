@@ -55,7 +55,7 @@ Brand assets live in `static/img/`:
 
 | File | Purpose |
 | :--- | :--- |
-| `logo.svg` | Navbar mark (deep green badge with the EC monogram) |
+| `logo.svg` | Navbar mark: deep green badge with white `I` and `C` joined by a gold `+` (ICPC + CCPC), no underline |
 | `favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png` | Browser and home-screen icons |
 | `icon-192.png`, `icon-512.png` | Web app manifest icons (`static/manifest.webmanifest`) |
 | `social-card.png` | 1200×630 Open Graph / Twitter preview image |
