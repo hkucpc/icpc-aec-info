@@ -1,6 +1,36 @@
 {
   "updated": "2027-01-01",
   "sources": {
+    "https://ccpc.io/a/370.html": {
+      "sha256": "d9d4b29933dbaa287ed1f6c193fb8922ed17fb59d8e46bd48c1d0f45f4970a7c",
+      "published": "2025-07-31",
+      "checked": "2027-01-01"
+    },
+    "https://ccpc.io/a/375.html": {
+      "sha256": "4b99bc457e7807b681bcc14ff52a56d7a4a202524e55281097a8c24008c25099",
+      "published": "2026-02-08",
+      "checked": "2027-01-01"
+    },
+    "https://ccpc.io/a/376.html": {
+      "sha256": "a5f76b4a122270475b31011cc4c408307e0867e25204ab645b880055532caeb0",
+      "published": "2026-02-25",
+      "checked": "2027-01-01"
+    },
+    "https://ccpc.io/a/387.html": {
+      "sha256": "3ede532ae084b638ef3d91d75175d58c19e5a160c9ba5644974ac7ffb04488df",
+      "published": "2026-09-08",
+      "checked": "2027-01-01"
+    },
+    "https://ccpc.io/a/388.html": {
+      "sha256": "6228cde4dc15909580dd0e28d0c1b7285c88bf8bd735e1cb506c99825d8d4623",
+      "published": "2026-09-09",
+      "checked": "2027-01-01"
+    },
+    "https://ccpc.io/uploads/20260909/2026CCPC%E5%8F%82%E8%B5%9B%E6%89%8B%E5%86%8C20260828.pdf": {
+      "sha256": "db9688715a7e276e044cea44814360af8631890546891ea4e77253ff6d0bd30c",
+      "published": "2026-09-09",
+      "checked": "2027-01-01"
+    },
     "https://icpc.pku.edu.cn/docs/2026-08/77ea6405152140158e9730cac73e04ed.pdf": {
       "sha256": "69bc2e07c86241850701b00f235ba58ff2d6c8e4e0a54ffcf47917bbd112e780",
       "published": "2026-08-27",

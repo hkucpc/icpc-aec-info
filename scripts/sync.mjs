@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Metadata and synchronization checks for the ICPC Asia EC Info site.
+// Metadata and synchronization checks for the ICPC Asia EC & CCPC Info site.
 //
 //   node scripts/sync.mjs            validate front matter, source links, triage
 //   node scripts/sync.mjs --online   also fetch official notices and sources
 //   node scripts/sync.mjs --update   refresh sync/state.json from current sources
 //   --report <file>                  write the Markdown report to a file
 //
+// Official sources: ICPC Asia EC (icpc.pku.edu.cn/tzgg) and CCPC (ccpc.io API).
 // Exit codes: 0 clean, 1 metadata errors or drift, 2 fetch/usage failure.
 
 import fs from 'node:fs';
@@ -14,6 +15,7 @@ import process from 'node:process';
 import {fileURLToPath} from 'node:url';
 import {loadDocs, validateDocs, isValidIsoDate, summarizeKinds, SOURCE_KINDS} from './lib/docs.mjs';
 import {fetchNoticeIndex, fetchSourceSnapshot, FetchError, NOTICE_URL} from './lib/official.mjs';
+import {fetchCcpcNoticeIndex, fetchCcpcSourceSnapshot, CCPC_ARTICLE_URL} from './lib/ccpc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS_DIR = path.join(ROOT, 'docs');
@@ -25,8 +27,8 @@ function printUsage() {
   console.log(`Usage: node scripts/sync.mjs [--online] [--update] [--report <file>]
 
   (no flags)   Validate front matter metadata, source links, and notice triage (offline).
-  --online     Also fetch the official notice index and tracked sources, then report drift.
-               Exits 1 when drift or metadata errors are found, 2 when the index cannot be fetched.
+  --online     Also fetch the ICPC Asia EC and CCPC indexes and tracked sources, then report drift.
+               Exits 1 when drift or metadata errors are found, 2 when an index cannot be fetched.
   --update     With --online, refresh sync/state.json from the current official sources.
   --report     Write the Markdown report to <file>.
 `);
@@ -67,9 +69,63 @@ function utcTimestamp() {
   return `${new Date().toISOString().replace('T', ' ').slice(0, 16)} UTC`;
 }
 
+function validateNoticeSection(section, {label, urlPattern, trackedUrls, errors, where}) {
+  const empty = {season: null, since: null, entries: []};
+  if (!section || typeof section !== 'object' || Array.isArray(section)) {
+    errors.push(`${where}: expected an object`);
+    return empty;
+  }
+  if (typeof section.season !== 'string' || !section.season.trim()) {
+    errors.push(`${where}: \`season\` is required`);
+  }
+  if (!isValidIsoDate(section.since)) {
+    errors.push(`${where}: \`since\` must be a YYYY-MM-DD date`);
+  }
+  if (!Array.isArray(section.notices)) {
+    errors.push(`${where}: \`notices\` must be an array`);
+    return {season: section.season ?? null, since: section.since ?? null, entries: []};
+  }
+
+  const seen = new Set();
+  const entries = [];
+  section.notices.forEach((entry, index) => {
+    const itemWhere = `${where} notices[${index}]`;
+    if (!entry || typeof entry !== 'object') {
+      errors.push(`${itemWhere}: expected an object`);
+      return;
+    }
+    const {url, title, published, status, reason} = entry;
+    if (typeof url !== 'string' || !urlPattern.test(url)) {
+      errors.push(`${itemWhere}: \`url\` must be an official ${label} notice URL`);
+      return;
+    }
+    if (seen.has(url)) {
+      errors.push(`${itemWhere}: duplicate url ${url}`);
+      return;
+    }
+    seen.add(url);
+    if (typeof title !== 'string' || !title.trim()) errors.push(`${itemWhere}: \`title\` is required`);
+    if (!isValidIsoDate(published)) errors.push(`${itemWhere}: \`published\` must be a YYYY-MM-DD date`);
+    if (!['pending', 'ignored'].includes(status)) {
+      errors.push(`${itemWhere}: \`status\` must be "pending" or "ignored"`);
+    }
+    if (typeof reason !== 'string' || !reason.trim()) errors.push(`${itemWhere}: \`reason\` is required`);
+    if (trackedUrls.has(url)) {
+      errors.push(`${itemWhere}: ${url} is already translated (${trackedUrls.get(url)}); remove the entry`);
+    }
+    if (isValidIsoDate(section.since) && isValidIsoDate(published) && published < section.since) {
+      errors.push(`${itemWhere}: published ${published} is before \`since\` (${section.since})`);
+    }
+    entries.push({url, title, published, status, reason});
+  });
+
+  return {season: section.season ?? null, since: section.since ?? null, entries};
+}
+
 function loadNotices(docs) {
   const errors = [];
-  const empty = {season: null, since: null, entries: [], errors};
+  const emptySection = {season: null, since: null, entries: []};
+  const empty = {icpc: emptySection, ccpc: emptySection, errors};
   if (!fs.existsSync(NOTICES_FILE)) {
     errors.push('sync/notices.json is missing');
     return empty;
@@ -85,54 +141,24 @@ function loadNotices(docs) {
     errors.push('sync/notices.json: expected a JSON object');
     return empty;
   }
-  if (typeof data.season !== 'string' || !data.season.trim()) {
-    errors.push('sync/notices.json: `season` is required');
-  }
-  if (!isValidIsoDate(data.since)) {
-    errors.push('sync/notices.json: `since` must be a YYYY-MM-DD date');
-  }
-  if (!Array.isArray(data.notices)) {
-    errors.push('sync/notices.json: `notices` must be an array');
-    return {...empty, season: data.season ?? null, since: data.since ?? null};
-  }
-
   const trackedUrls = new Map(
     docs.filter((doc) => doc.frontMatter?.source_url).map((doc) => [doc.frontMatter.source_url, doc.file]),
   );
-  const seen = new Set();
-  const entries = [];
-  data.notices.forEach((entry, index) => {
-    const where = `sync/notices.json notices[${index}]`;
-    if (!entry || typeof entry !== 'object') {
-      errors.push(`${where}: expected an object`);
-      return;
-    }
-    const {url, title, published, status, reason} = entry;
-    if (typeof url !== 'string' || !NOTICE_URL.test(url)) {
-      errors.push(`${where}: \`url\` must be an official notice URL`);
-      return;
-    }
-    if (seen.has(url)) {
-      errors.push(`${where}: duplicate url ${url}`);
-      return;
-    }
-    seen.add(url);
-    if (typeof title !== 'string' || !title.trim()) errors.push(`${where}: \`title\` is required`);
-    if (!isValidIsoDate(published)) errors.push(`${where}: \`published\` must be a YYYY-MM-DD date`);
-    if (!['pending', 'ignored'].includes(status)) {
-      errors.push(`${where}: \`status\` must be "pending" or "ignored"`);
-    }
-    if (typeof reason !== 'string' || !reason.trim()) errors.push(`${where}: \`reason\` is required`);
-    if (trackedUrls.has(url)) {
-      errors.push(`${where}: ${url} is already translated (${trackedUrls.get(url)}); remove the entry`);
-    }
-    if (isValidIsoDate(data.since) && isValidIsoDate(published) && published < data.since) {
-      errors.push(`${where}: published ${published} is before \`since\` (${data.since})`);
-    }
-    entries.push({url, title, published, status, reason});
+  const icpc = validateNoticeSection(data, {
+    label: 'ICPC Asia EC',
+    urlPattern: NOTICE_URL,
+    trackedUrls,
+    errors,
+    where: 'sync/notices.json',
   });
-
-  return {season: data.season ?? null, since: data.since ?? null, entries, errors};
+  const ccpc = validateNoticeSection(data.ccpc, {
+    label: 'CCPC',
+    urlPattern: CCPC_ARTICLE_URL,
+    trackedUrls,
+    errors,
+    where: 'sync/notices.json ccpc',
+  });
+  return {icpc, ccpc, errors};
 }
 
 function loadState() {
@@ -154,10 +180,9 @@ function list(items, render, empty = '_None._') {
 
 function buildReport({
   generatedAt,
-  index,
+  contests,
   docs,
   kinds,
-  notices,
   metadataErrors,
   warnings,
   updateNote,
@@ -165,8 +190,6 @@ function buildReport({
   driftTotal,
 }) {
   const lines = [];
-  const newest = index.items[0]?.published ?? 'n/a';
-  const oldest = index.items[index.items.length - 1]?.published ?? 'n/a';
   const result =
     metadataErrors.length > 0
       ? 'BLOCKED (metadata or triage errors)'
@@ -177,11 +200,20 @@ function buildReport({
   lines.push('# Official notice sync report', '');
   lines.push(`- Generated: ${generatedAt}`);
   lines.push(
-    `- Season: ${notices.season ?? 'unknown'} (official notices published on or after ${notices.since ?? 'n/a'})`,
+    `- Seasons: ${contests
+      .map(
+        (contest) =>
+          `${contest.label} ${contest.config.season ?? 'unknown'} (official notices published on or after ${contest.config.since ?? 'n/a'})`,
+      )
+      .join('; ')}`,
   );
-  lines.push(
-    `- Official notice index: ${index.items.length} notices from ${index.pages} page${index.pages === 1 ? '' : 's'} (newest ${newest}, oldest ${oldest})`,
-  );
+  for (const contest of contests) {
+    const newest = contest.index.items[0]?.published ?? 'n/a';
+    const oldest = contest.index.items[contest.index.items.length - 1]?.published ?? 'n/a';
+    lines.push(
+      `- ${contest.label} ${contest.indexLabel}: ${contest.index.items.length} items from ${contest.index.pages} page${contest.index.pages === 1 ? '' : 's'} (newest ${newest}, oldest ${oldest})`,
+    );
+  }
   lines.push(
     `- Tracked documents: ${docs.length} (${SOURCE_KINDS.map((kind) => `${kind} ${kinds[kind]}`).join(', ')})`,
   );
@@ -197,17 +229,17 @@ function buildReport({
       [
         `New official notices (${drift.newNotices.length})`,
         drift.newNotices,
-        (item) => `[${item.title}](${item.url}) — published ${item.published}`,
+        (item) => `[${item.contest}] [${item.title}](${item.url}) — published ${item.published}`,
       ],
       [
         `Official notice dates differ from metadata (${drift.dateMismatches.length})`,
         drift.dateMismatches,
-        (item) => `${item.file}: metadata ${item.metadata}, official ${item.official} — [${item.title}](${item.url})`,
+        (item) => `[${item.contest}] ${item.file}: metadata ${item.metadata}, official ${item.official} — [${item.title}](${item.url})`,
       ],
       [
         `Tracked notices no longer listed (${drift.missingFromIndex.length})`,
         drift.missingFromIndex,
-        (item) => `${item.file}: ${item.url} (published ${item.published})`,
+        (item) => `[${item.contest}] ${item.file}: ${item.url} (published ${item.published})`,
       ],
       [
         `Official sources changed since last snapshot (${drift.changedSources.filter((item) => item.type === 'changed').length})`,
@@ -244,17 +276,27 @@ function buildReport({
   lines.push(`## Warnings (${warnings.length})`, '');
   lines.push(list(warnings, (warning) => warning), '');
 
-  const pending = notices.entries.filter((entry) => entry.status === 'pending');
-  const ignored = notices.entries.filter((entry) => entry.status === 'ignored');
+  const pending = contests.flatMap((contest) =>
+    contest.config.entries.filter((entry) => entry.status === 'pending').map((entry) => ({...entry, contest: contest.label})),
+  );
+  const ignored = contests.flatMap((contest) =>
+    contest.config.entries.filter((entry) => entry.status === 'ignored').map((entry) => ({...entry, contest: contest.label})),
+  );
   lines.push('## Known untranslated notices', '');
   lines.push(`### Pending (${pending.length})`, '');
   lines.push(
-    list(pending, (entry) => `[${entry.title}](${entry.url}) — published ${entry.published} — ${entry.reason}`),
+    list(
+      pending,
+      (entry) => `[${entry.contest}] [${entry.title}](${entry.url}) — published ${entry.published} — ${entry.reason}`,
+    ),
     '',
   );
   lines.push(`### Ignored (${ignored.length})`, '');
   lines.push(
-    list(ignored, (entry) => `[${entry.title}](${entry.url}) — published ${entry.published} — ${entry.reason}`),
+    list(
+      ignored,
+      (entry) => `[${entry.contest}] [${entry.title}](${entry.url}) — published ${entry.published} — ${entry.reason}`,
+    ),
     '',
   );
 
@@ -281,6 +323,10 @@ function buildReport({
   return `${lines.join('\n').trimEnd()}\n`;
 }
 
+function snapshotFor(url) {
+  return /^https:\/\/ccpc\.io\//.test(url) ? fetchCcpcSourceSnapshot(url) : fetchSourceSnapshot(url);
+}
+
 async function main() {
   const docs = loadDocs(DOCS_DIR);
   const sidebarSource = fs.readFileSync(SIDEBAR_FILE, 'utf8');
@@ -303,12 +349,13 @@ async function main() {
     process.exit(0);
   }
 
-  let index;
+  let icpcIndex;
+  let ccpcIndex;
   try {
-    index = await fetchNoticeIndex();
+    [icpcIndex, ccpcIndex] = await Promise.all([fetchNoticeIndex(), fetchCcpcNoticeIndex()]);
   } catch (error) {
     const message = error instanceof FetchError ? error.message : String(error);
-    const report = `# Official notice sync report\n\n- Generated: ${utcTimestamp()}\n- Result: FETCH FAILED\n\nCould not fetch the official notice index: ${message}\n\nNo drift analysis was performed.\n`;
+    const report = `# Official notice sync report\n\n- Generated: ${utcTimestamp()}\n- Result: FETCH FAILED\n\nCould not fetch an official notice index: ${message}\n\nNo drift analysis was performed.\n`;
     if (reportPath) fs.writeFileSync(reportPath, report);
     console.error(report);
     process.exit(2);
@@ -317,69 +364,109 @@ async function main() {
   const trackedByUrl = new Map(
     docs.filter((doc) => doc.frontMatter?.source_url).map((doc) => [doc.frontMatter.source_url, doc]),
   );
-  const trackedOfficialDocs = docs.filter(
-    (doc) => doc.frontMatter?.source_kind === 'official' && NOTICE_URL.test(doc.frontMatter.source_url ?? ''),
-  );
+
+  const contestDefs = [
+    {
+      key: 'icpc',
+      label: 'ICPC Asia EC',
+      index: icpcIndex,
+      config: notices.icpc,
+      urlPattern: NOTICE_URL,
+      indexLabel: 'notice index',
+    },
+    {
+      key: 'ccpc',
+      label: 'CCPC',
+      index: ccpcIndex,
+      config: notices.ccpc,
+      urlPattern: CCPC_ARTICLE_URL,
+      indexLabel: 'article index',
+    },
+  ];
+
+  const contests = contestDefs.map((def) => {
+    const triageByUrl = new Map(def.config.entries.map((entry) => [entry.url, entry]));
+    const indexByUrl = new Map(def.index.items.map((item) => [item.url, item]));
+    const since = def.config.since;
+    const seasonItems = def.index.items.filter((item) => !isValidIsoDate(since) || item.published >= since);
+    const newNotices = seasonItems
+      .filter((item) => !trackedByUrl.has(item.url) && !triageByUrl.has(item.url))
+      .map((item) => ({...item, contest: def.label}));
+
+    const trackedOfficialDocs = docs.filter(
+      (doc) => doc.frontMatter?.source_kind === 'official' && def.urlPattern.test(doc.frontMatter.source_url ?? ''),
+    );
+    const dateMismatches = [];
+    for (const doc of trackedOfficialDocs) {
+      const fm = doc.frontMatter;
+      const item = indexByUrl.get(fm.source_url);
+      if (item && item.published !== fm.source_published) {
+        dateMismatches.push({
+          contest: def.label,
+          file: doc.file,
+          url: fm.source_url,
+          metadata: fm.source_published,
+          official: item.published,
+          title: item.title,
+        });
+      }
+    }
+    for (const entry of def.config.entries) {
+      const item = indexByUrl.get(entry.url);
+      if (item && item.published !== entry.published) {
+        dateMismatches.push({
+          contest: def.label,
+          file: 'sync/notices.json',
+          url: entry.url,
+          metadata: entry.published,
+          official: item.published,
+          title: item.title,
+        });
+      }
+    }
+
+    const oldestListed = def.index.items.reduce(
+      (min, item) => (item.published < min ? item.published : min),
+      def.index.items[0]?.published ?? '9999-12-31',
+    );
+    const missingFromIndex = [];
+    for (const doc of trackedOfficialDocs) {
+      const fm = doc.frontMatter;
+      if (indexByUrl.has(fm.source_url)) continue;
+      missingFromIndex.push({
+        contest: def.label,
+        file: doc.file,
+        url: fm.source_url,
+        published: fm.source_published,
+        rolledOff: fm.source_published < oldestListed,
+      });
+    }
+    const rolledOffTriage = def.config.entries
+      .filter((entry) => !indexByUrl.has(entry.url))
+      .map((entry) => ({...entry, contest: def.label}));
+
+    return {
+      ...def,
+      trackedByUrl,
+      triageByUrl,
+      indexByUrl,
+      newNotices,
+      trackedOfficialDocs,
+      dateMismatches,
+      missingFromIndex,
+      rolledOffTriage,
+    };
+  });
+
   const trackedOfficialUrls = new Set(
     docs.filter((doc) => doc.frontMatter?.source_kind === 'official').map((doc) => doc.frontMatter.source_url),
   );
-  const triageByUrl = new Map(notices.entries.map((entry) => [entry.url, entry]));
-  const indexByUrl = new Map(index.items.map((item) => [item.url, item]));
-  const since = notices.since;
-  const seasonItems = index.items.filter((item) => !isValidIsoDate(since) || item.published >= since);
-
-  const newNotices = seasonItems.filter((item) => !trackedByUrl.has(item.url) && !triageByUrl.has(item.url));
-
-  const dateMismatches = [];
-  for (const doc of trackedOfficialDocs) {
-    const fm = doc.frontMatter;
-    const item = indexByUrl.get(fm.source_url);
-    if (item && item.published !== fm.source_published) {
-      dateMismatches.push({
-        file: doc.file,
-        url: fm.source_url,
-        metadata: fm.source_published,
-        official: item.published,
-        title: item.title,
-      });
-    }
-  }
-  for (const entry of notices.entries) {
-    const item = indexByUrl.get(entry.url);
-    if (item && item.published !== entry.published) {
-      dateMismatches.push({
-        file: 'sync/notices.json',
-        url: entry.url,
-        metadata: entry.published,
-        official: item.published,
-        title: item.title,
-      });
-    }
-  }
-
-  const oldestListed = index.items.reduce(
-    (min, item) => (item.published < min ? item.published : min),
-    index.items[0]?.published ?? '9999-12-31',
-  );
-  const missingFromIndex = [];
-  for (const doc of trackedOfficialDocs) {
-    const fm = doc.frontMatter;
-    if (indexByUrl.has(fm.source_url)) continue;
-    missingFromIndex.push({
-      file: doc.file,
-      url: fm.source_url,
-      published: fm.source_published,
-      rolledOff: fm.source_published < oldestListed,
-    });
-  }
-  const rolledOffTriage = notices.entries.filter((entry) => !indexByUrl.has(entry.url));
-
   const sourceDocs = docs.filter((doc) => doc.frontMatter?.source_url);
   const sourceResults = await Promise.all(
     sourceDocs.map(async (doc) => ({
       doc,
       fm: doc.frontMatter,
-      snapshot: await fetchSourceSnapshot(doc.frontMatter.source_url),
+      snapshot: await snapshotFor(doc.frontMatter.source_url),
     })),
   );
 
@@ -449,39 +536,43 @@ async function main() {
     }
   }
 
-  const blockingMissing = missingFromIndex.filter((item) => !item.rolledOff);
+  const allMissingFromIndex = contests.flatMap((contest) => contest.missingFromIndex);
+  const blockingMissing = allMissingFromIndex.filter((item) => !item.rolledOff);
+  const rolledOffMissing = allMissingFromIndex.filter((item) => item.rolledOff);
+  const rolledOffTriage = contests.flatMap((contest) => contest.rolledOffTriage);
   const drift = {
-    newNotices,
-    dateMismatches,
+    newNotices: contests.flatMap((contest) => contest.newNotices),
+    dateMismatches: contests.flatMap((contest) => contest.dateMismatches),
     missingFromIndex: blockingMissing,
     unreachable,
     changedSources,
     staleState,
   };
   const driftTotal =
-    newNotices.length +
-    dateMismatches.length +
-    blockingMissing.length +
-    unreachable.length +
-    changedSources.length +
-    staleState.length;
+    drift.newNotices.length +
+    drift.dateMismatches.length +
+    drift.missingFromIndex.length +
+    drift.unreachable.length +
+    drift.changedSources.length +
+    drift.staleState.length;
 
   const warnings = [
     ...metadataWarnings,
-    ...missingFromIndex
-      .filter((item) => item.rolledOff)
-      .map((item) => `${item.file}: source is older than the fetched notice index (published ${item.published}); not treated as drift`),
+    ...rolledOffMissing.map(
+      (item) =>
+        `[${item.contest}] ${item.file}: source is older than the fetched ${item.contest} index (published ${item.published}); not treated as drift`,
+    ),
     ...rolledOffTriage.map(
-      (entry) => `sync/notices.json: ${entry.url} is older than the fetched notice index; consider pruning it`,
+      (entry) =>
+        `[${entry.contest}] sync/notices.json: ${entry.url} is older than the fetched ${entry.contest} index; consider pruning it`,
     ),
   ];
 
   const report = buildReport({
     generatedAt: utcTimestamp(),
-    index,
+    contests,
     docs,
     kinds,
-    notices,
     metadataErrors: allMetadataErrors,
     warnings,
     updateNote,

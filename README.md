@@ -1,21 +1,21 @@
-# ICPC Asia EC Info
+# ICPC Asia EC & CCPC Info
 
-**Know the Region. Know the Rules.**
+**Know the Contests. Know the Rules.**
 
-An unofficial, community-driven English information site for the ICPC Asia EC region. It publishes English translations of official notices from [icpc.pku.edu.cn](https://icpc.pku.edu.cn/) — contest handbooks, pre-contest announcements, slot allocation plans, and EC-Final notices — for international contestants, coaches, and volunteers.
+An unofficial, community-driven English information site for the ICPC Asia EC region and the China Collegiate Programming Contest (CCPC). It publishes English translations of official notices — contest handbooks, rules, schedules, slot allocation plans, EC-Final notices, and CCPC contest notices — from [icpc.pku.edu.cn](https://icpc.pku.edu.cn/) and [ccpc.io](https://ccpc.io/) for international contestants, coaches, and volunteers.
 
-> **Disclaimer:** This site is not affiliated with ICPC Asia EC or the ICPC Foundation. Translations are produced by volunteers and may contain errors. The official Chinese documents always take precedence.
+> **Disclaimer:** This site is not affiliated with ICPC Asia EC, the ICPC Foundation, or the CCPC Organizing Committee. Translations are produced by volunteers and may contain errors. The official Chinese documents always take precedence.
 
 ## Site structure
 
 | Section | Content |
 | :--- | :--- |
-| Overview (`docs/intro.mdx`) | Start Here links, 2026–27 season calendar, disclaimer |
-| Glossary (`docs/glossary.mdx`) | Translation conventions and key terms |
-| Online Contest | Handbook and pre-contest announcements for the two online sessions |
-| Regional Contests | Slot allocation plans for Xi'an, Chengdu, Wuhan, Nanjing, Shenyang, Shanghai, Nanchang, and Hong Kong & Macao |
-| EC-Final | Slot allocation plan, qualifying team list, registration and hotel guide |
-| Archive | Superseded notices (e.g. the OMS macOS application form) |
+| Overview (`docs/intro.mdx`) | Start Here links, the single 2026–27 season calendar covering both contests, rules and archive links, disclaimer |
+| Glossary (`docs/glossary.mdx`) | Translation conventions and key ICPC Asia EC and CCPC terms |
+| ICPC Asia EC Overview (`docs/icpc.mdx`) | Season structure, teams and eligibility, slots and qualification, format, and awards |
+| ICPC Asia EC (`docs/icpc/51/`) | Online Contest handbook and announcements, regional slot allocation plans and invitation guides, EC-Final documents, Archive |
+| CCPC Overview (`docs/ccpc.mdx`) | Season structure, eligibility, format, ranking, and awards |
+| CCPC (`docs/ccpc/12/`, `docs/ccpc/rules/`) | Online Contest notice and handbook, 2026 Contest Schedule, Rules |
 
 ## Local development
 
@@ -28,7 +28,7 @@ npm run typecheck      # TypeScript check
 npm run check:metadata # validate source metadata (offline)
 npm run build          # production build into build/ (runs check:metadata first)
 npm run serve          # preview the production build
-npm run sync           # fetch official notices and report drift
+npm run sync           # fetch official ICPC Asia EC and CCPC sources and report drift
 npm run sync:update    # refresh sync/state.json after reviewing changes
 ```
 
@@ -44,7 +44,7 @@ Contributions are welcome — translations, reviews, terminology fixes, and site
 
 ## Accessibility and performance
 
-- Images are lazy-loaded with explicit dimensions by Docusaurus; keep illustrations in WebP under `docs/51/assets/` (lossy q82–q90 keeps QR codes sharp at roughly 4× smaller sizes).
+- Images are lazy-loaded with explicit dimensions by Docusaurus; keep illustrations in WebP under the relevant season's `assets/` directory (lossy q82–q90 keeps QR codes sharp at roughly 4× smaller sizes).
 - Wide tables scroll inside the content column on small screens instead of widening the page; long links wrap.
 - The theme provides a visible focus ring, a screen-reader-only hint for links that open in a new tab, and respects `prefers-reduced-motion`.
 - `future.faster` is enabled (Rspack, SWC, Lightning CSS) for fast production builds.
