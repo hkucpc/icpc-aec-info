@@ -1,135 +1,160 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "sources": {
     "https://ccpc.io/a/370.html": {
       "sha256": "d9d4b29933dbaa287ed1f6c193fb8922ed17fb59d8e46bd48c1d0f45f4970a7c",
       "published": "2025-07-31",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://ccpc.io/a/375.html": {
       "sha256": "4b99bc457e7807b681bcc14ff52a56d7a4a202524e55281097a8c24008c25099",
       "published": "2026-02-08",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://ccpc.io/a/376.html": {
       "sha256": "a5f76b4a122270475b31011cc4c408307e0867e25204ab645b880055532caeb0",
       "published": "2026-02-25",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://ccpc.io/a/387.html": {
       "sha256": "3ede532ae084b638ef3d91d75175d58c19e5a160c9ba5644974ac7ffb04488df",
       "published": "2026-09-08",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://ccpc.io/a/388.html": {
       "sha256": "6228cde4dc15909580dd0e28d0c1b7285c88bf8bd735e1cb506c99825d8d4623",
       "published": "2026-09-09",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://ccpc.io/uploads/20260909/2026CCPC%E5%8F%82%E8%B5%9B%E6%89%8B%E5%86%8C20260828.pdf": {
       "sha256": "db9688715a7e276e044cea44814360af8631890546891ea4e77253ff6d0bd30c",
       "published": "2026-09-09",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
+    },
+    "https://ccpc.io/uploads/20260930/2026%E5%B9%B4CCPC%E5%A5%B3%E7%94%9F%E4%B8%93%E5%9C%BA%E9%82%80%E8%AF%B7%E5%87%BD-%E7%9B%96%E7%AB%A0%E6%89%AB%E6%8F%8F%E7%89%88%E6%9C%AC.pdf": {
+      "sha256": "d83c80f646e117c04ba315a50ea19962567c4a48080329ecac463ee374be73ba",
+      "published": "2026-09-30",
+      "checked": "2027-01-02"
+    },
+    "https://ccpc.io/uploads/20260930/2026CCPC%E9%95%BF%E6%98%A5%E7%AB%99%E9%82%80%E8%AF%B7%E5%87%BD%E7%9B%96%E7%AB%A0%E6%B8%85%E6%99%B0%E7%89%88.pdf": {
+      "sha256": "4b05c4c95c89373cdd25d820941ceebc5f58d8b3e583bdb0196c52d5dd5dac7b",
+      "published": "2026-09-30",
+      "checked": "2027-01-02"
+    },
+    "https://ccpc.io/uploads/20261013/2026%20CCPC%EF%BC%88%E4%B9%90%E5%B1%B1%EF%BC%89%E7%AB%9E%E8%B5%9B%E9%82%80%E8%AF%B7%E5%87%BD-%E6%89%AB%E6%8F%8F%E7%89%88-%E5%90%AB%E7%AB%9E%E8%B5%9B%E5%AE%89%E6%8E%92.pdf": {
+      "sha256": "a0f192cb76d46364ca80980e7a54d4f1ad40f5be0fc73a2a10afc3797dd88ff9",
+      "published": "2026-10-13",
+      "checked": "2027-01-02"
+    },
+    "https://ccpc.io/uploads/20261014/2026%E5%B9%B4%E4%B8%AD%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E7%AB%9E%E8%B5%9B%EF%BC%88%E8%8D%86%E5%B7%9E%E7%AB%99%EF%BC%89%E9%82%80%E8%AF%B7%E5%87%BD.pdf": {
+      "sha256": "f599e3e3dd558972ca6fc9888aa16cb8f2455cf03db5953d035132bcc1203a64",
+      "published": "2026-10-14",
+      "checked": "2027-01-02"
+    },
+    "https://ccpc.io/uploads/20261026/2026%20CCPC%E5%9B%BD%E8%B5%9B%EF%BC%88%E5%8E%A6%E9%97%A8%EF%BC%89%E9%82%80%E8%AF%B7%E5%87%BD.pdf": {
+      "sha256": "c22db0ad496aa0cb0a5dff99e714e72b90711c3f9f88b44a98c7a4f2d2481e3f",
+      "published": "2026-10-26",
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/docs/2026-08/77ea6405152140158e9730cac73e04ed.pdf": {
       "sha256": "69bc2e07c86241850701b00f235ba58ff2d6c8e4e0a54ffcf47917bbd112e780",
       "published": "2026-08-27",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/109d767bb4464b24a5aa18563b65238e.htm": {
       "sha256": "587ff02ec6e88cec8beb447374d4a10abfcddcda5abfcc9a43066c55f106e39e",
       "published": "2026-09-04",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/12450f30353743ccaa302be16a7a1d85.htm": {
       "sha256": "6c52713a1c7679d6961e727e60b4de42b75ee29080b74015e1876a1732ddc949",
       "published": "2026-08-10",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/16b0883826d74a238e0ca1423ea52a2e.htm": {
       "sha256": "bf1dcd06a1764d574f63b3aca6e8c3b44d367c674fee52bf5d8843554a7af3e6",
       "published": "2026-09-18",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/19c9af66a6184e29a863547a2f83cc74.htm": {
       "sha256": "a3de34d4ccca10c67b761eb3eddbdd677c26f7613c222bfc4ff63a038f968260",
       "published": "2026-08-31",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/1cc97f0e462547c7963cd1b314df6c57.htm": {
       "sha256": "74af97e62c5de31a6273173797297b7a8f9401ae39086e9e63f03c7adacdcece",
       "published": "2026-10-17",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/1fb98fa9d73a476b853c348bd8dabed3.htm": {
       "sha256": "177f210395553829e6a285e1a9cae72c64ab2d9280859114d278d51e016ccfba",
       "published": "2026-09-30",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/276a166ac0c34db0af139941fbf2323c.htm": {
       "sha256": "13e259de2f27ed517343b06a05542f767257115156529c054befbbd83a2e2316",
       "published": "2026-09-04",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/2b4f6bc1a27d4b4c91b6b5a4c78f97f3.htm": {
       "sha256": "e05df3b89b47ab4d454acf4f9831f7338bd647daa56327210e093f32a038a1e3",
       "published": "2026-09-04",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/35fbb9f94ae841dfbd64bcd332ef4f86.htm": {
       "sha256": "3b78ef416fb3764f2f2222c028a668817be11bc37d6306556fe136eb81b6c0f8",
       "published": "2026-09-05",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/374c9f5210bd4ff287068ec82d56dde2.htm": {
       "sha256": "b3b9756f091e96b5b57bcdec2ed2ec356acbd50702324f44f0211808bb78d73d",
       "published": "2026-08-28",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/3be35975229f4d53b71cbac30afff16a.htm": {
       "sha256": "70ed7b02a3b746cd81461647e7b8e76f190dec04f27c26ae370c00bbe222eaa8",
       "published": "2026-12-25",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/7d13ff1991d74f7aa55a3dd8b3b8c9e2.htm": {
       "sha256": "2175baea008270c41f8c614979b7f551600b2af8b16ff869015f2ea6217fa2a1",
       "published": "2026-09-24",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/7d3cbb4896de4774873be489d780a82b.htm": {
       "sha256": "80296f39df1f048ca6d5f6bee3c657eda085d6bfb92cecd840a2aa23835cdf0f",
       "published": "2026-08-28",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/8af1a32c287a4666b3d0e6f4507011a0.htm": {
       "sha256": "f7ae95a41dbea094225edf1a9a69026ea7b3904962d7e5bc33922ac6dd173f5e",
       "published": "2026-10-20",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/92f0fd6f200f483aa038285627410acf.htm": {
       "sha256": "4ab62afd65c4e169bf3c80883eddb1090b842dd04fc174bf55c84065828544b6",
       "published": "2026-12-22",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/a9259fcfb12d4087b31bc1eef3490e79.htm": {
       "sha256": "6834ab056c446656f25aef72d793bf023119db13513d01786bd35155c9297cae",
       "published": "2026-08-29",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/b4d55e13589b47d384b6c854702acc86.htm": {
       "sha256": "7b2a2bdb25a5e84b1b180cd74df5a59c7c159682813da613ad5d71de1a08a9e3",
       "published": "2026-09-03",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/bd2cec641fa04d9884104c6509261186.htm": {
       "sha256": "b6b791c694d30eb02f9e543393a70f43209947ef9afb97288e9b2f7b2289c5c8",
       "published": "2026-11-03",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "https://icpc.pku.edu.cn/tzgg/f5516ebbc85f414a89224a1adf91a380.htm": {
       "sha256": "a1997f9909a85606c3192e1a7ba67cd4c4adf3243264c5dff67aa05496f566f5",
       "published": "2026-09-10",
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     }
   }
 }

@@ -280,6 +280,71 @@ const sidebars: SidebarsConfig = {
               id: 'ccpc/12/arrangements',
               label: '2026 Contest Schedule',
             },
+            {
+              type: 'category',
+              label: 'Changchun',
+              collapsible: true,
+              collapsed: true,
+              items: [
+                {
+                  type: 'doc',
+                  id: 'ccpc/12/changchun-invitation',
+                  label: 'Invitation Letter & Schedule',
+                },
+              ],
+            },
+            {
+              type: 'category',
+              label: "Girls' Session",
+              collapsible: true,
+              collapsed: true,
+              items: [
+                {
+                  type: 'doc',
+                  id: 'ccpc/12/girls-session-invitation',
+                  label: 'Invitation Letter',
+                },
+              ],
+            },
+            {
+              type: 'category',
+              label: 'Leshan',
+              collapsible: true,
+              collapsed: true,
+              items: [
+                {
+                  type: 'doc',
+                  id: 'ccpc/12/leshan-guide',
+                  label: 'Participation Guide',
+                },
+              ],
+            },
+            {
+              type: 'category',
+              label: 'Jingzhou',
+              collapsible: true,
+              collapsed: true,
+              items: [
+                {
+                  type: 'doc',
+                  id: 'ccpc/12/jingzhou-invitation',
+                  label: 'Invitation Letter & Schedule',
+                },
+              ],
+            },
+            {
+              type: 'category',
+              label: 'Xiamen',
+              collapsible: true,
+              collapsed: true,
+              items: [
+                {
+                  type: 'doc',
+                  id: 'ccpc/12/xiamen-invitation',
+                  label: 'Invitation Letter & Schedule',
+                },
+              ],
+            },
           ],
         },
         {
