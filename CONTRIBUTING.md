@@ -150,7 +150,7 @@ The `Sync official notices` workflow (`.github/workflows/sync-notices.yml`) runs
 ### Adding a notice
 
 1. Translate the notice into the right directory (`docs/icpc/<season>/` or `docs/ccpc/<season>/` for season documents; `docs/<contest>/rules/` for rules) and add the front matter fields above plus the `> [Original Chinese version](...)` link.
-2. List the page in `sidebars.ts` (under the matching contest's stage group) and link it from `docs/intro.mdx` (and the contest overview, `docs/icpc.mdx` or `docs/ccpc.mdx`, if it belongs in the season table).
+2. List the page in `sidebars.ts` (under the matching contest's stage group). If the notice has a date, add it to the single season calendar in `docs/intro.mdx`, which is the only schedule the site maintains.
 3. For a notice that will not be translated, add an entry to the relevant section of `sync/notices.json` instead.
 4. Run `npm run check:metadata` and `npm run sync:update` (which records the new snapshot), then `npm run build`.
 
@@ -158,7 +158,7 @@ The `Sync official notices` workflow (`.github/workflows/sync-notices.yml`) runs
 
 When a new season starts — for example, the 52nd ICPC season in 2027–28 or the 13th CCPC in 2027–28:
 
-1. Create `docs/icpc/<season>/` for ICPC Asia EC and/or `docs/ccpc/<n>/` for CCPC, and update `sidebars.ts`, `docs/intro.mdx`, the contest overviews (`docs/icpc.mdx`, `docs/ccpc.mdx`), and the README site structure table.
+1. Create `docs/icpc/<season>/` for ICPC Asia EC and/or `docs/ccpc/<n>/` for CCPC, and update `sidebars.ts`, the season calendar in `docs/intro.mdx`, the season links in `docs/icpc.mdx` and `docs/ccpc.mdx`, and the README site structure table.
 2. Move superseded pages to an Archive category instead of deleting them.
 3. Update `season` and `since` in `sync/notices.json` (both the top-level ICPC section and the `ccpc` section), and prune triage entries for the old season.
 4. Run `npm run sync:update` to refresh `sync/state.json`; entries for sources that are no longer tracked are dropped automatically.
